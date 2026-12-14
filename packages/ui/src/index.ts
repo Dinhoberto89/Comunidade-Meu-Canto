@@ -2,10 +2,6 @@
    DESIGN SYSTEM - MAIN EXPORTS
    ============================================================ */
 
-// Styles
-export { default as tokens } from './tokens/index.css';
-export { default as globalStyles } from './global.css';
-
 // Components
 export * from './components/Button/Button';
 export * from './components/Input/Input';
