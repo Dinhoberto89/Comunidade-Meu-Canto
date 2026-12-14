@@ -148,7 +148,7 @@ pnpm db:push          # Push migrations para Supabase
 pnpm db:studio        # Abre Supabase Studio
 
 # Deploy
-pnpm --filter web wrangler pages deploy  # Deploy Cloudflare Pages
+pnpm build:web && cd apps/web && pnpm exec wrangler pages deploy dist --project-name=meucanto-web
 ```
 
 ## 🗄️ Schema do Banco (Principais Tabelas)
@@ -212,22 +212,29 @@ pnpm --filter web wrangler pages deploy  # Deploy Cloudflare Pages
 
 ## 🚀 Deploy Cloudflare Pages
 
+**Status:** ✅ projeto `meucanto-web` criado e publicado.
+
+| Item | Valor |
+|------|-------|
+| Produção | https://meucanto-web.pages.dev |
+| Projeto | `meucanto-web` |
+| Account ID | `418b69cdc3fadf9e9eb790448c59b646` |
+| Modo | SSR (`@astrojs/cloudflare`) |
+
 ```bash
 # Build local para testar
 pnpm build:web
 
-# Deploy via Wrangler
-pnpm --filter web wrangler pages deploy ./dist --project-name=meucanto-web
-
-# Ou conecte o repositório GitHub no Cloudflare Dashboard
-# Build command: pnpm run build:web
-# Output directory: apps/web/dist
-# Root directory: apps/web
+# Deploy via Wrangler (a partir de apps/web)
+cd apps/web
+pnpm exec wrangler pages deploy dist --project-name=meucanto-web --branch=master
 ```
 
 ### Variáveis no Cloudflare Dashboard
 
-Adicione todas as variáveis do `.env.example` nas **Environment Variables** do projeto Pages.
+Adicione todas as variáveis do `.env.example` em **Workers & Pages → meucanto-web → Settings → Variables and Secrets**.
+
+📖 Guia completo (env vars, CI/CD, Stream, domínio): [`docs/CLOUDFLARE.md`](docs/CLOUDFLARE.md)
 
 ## 📚 Roadmap (8-10 semanas)
 

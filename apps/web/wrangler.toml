@@ -1,62 +1,31 @@
 # ============================================================
-# CLOUDFLARE PAGES / WORKERS CONFIG
+# CLOUDFLARE PAGES CONFIG
+# Docs: https://developers.cloudflare.com/pages/functions/wrangler-configuration/
 # ============================================================
 
 name = "meucanto-web"
-compatibility_date = "2024-07-01"
+compatibility_date = "2024-09-23"
+
+# Necessário para APIs do Node usadas por Astro SSR / Stripe / Supabase
+compatibility_flags = ["nodejs_compat"]
+
+# Diretório gerado pelo `astro build` (inclui _worker.js e assets)
 pages_build_output_dir = "./dist"
 
-# Environment variables (set in Cloudflare Dashboard)
-# PUBLIC_SUPABASE_URL
-# PUBLIC_SUPABASE_ANON_KEY
-# SUPABASE_SERVICE_ROLE_KEY
-# CLOUDFLARE_STREAM_ACCOUNT_ID
-# CLOUDFLARE_STREAM_API_TOKEN
-# CLOUDFLARE_STREAM_SIGNING_KEY
-# STRIPE_SECRET_KEY
-# STRIPE_PUBLISHABLE_KEY
-# STRIPE_WEBHOOK_SECRET
-# STRIPE_PRICE_ID_MONTHLY
-# PUBLIC_APP_URL
-
-[build]
-command = "pnpm run build:web"
-cwd = "apps/web"
-
-[env.production]
-# Production-specific settings
-
-[env.preview]
-# Preview deployment settings
-
-# Functions configuration
-[functions]
-node_compat = true
-
-# KV namespaces (for caching, rate limiting, etc.)
-# [[kv_namespaces]]
-# binding = "CACHE"
-# id = "your-kv-namespace-id"
-# preview_id = "your-preview-kv-namespace-id"
-
-# D1 Database (if needed for edge functions)
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "meucanto"
-# database_id = "your-d1-database-id"
-
-# R2 Buckets (for file storage if not using Supabase)
-# [[r2_buckets]]
-# binding = "UPLOADS"
-# bucket_name = "meucanto-uploads"
-
-# Service bindings
-# [[services]]
-# binding = "API"
-# service = "meucanto-api"
-
-# Custom domains (configure in Cloudflare Dashboard)
-# routes = [
-#   { pattern = "meucanto.com.br/*", zone_name = "meucanto.com.br" },
-#   { pattern = "www.meucanto.com.br/*", zone_name = "meucanto.com.br" },
-# ]
+# ------------------------------------------------------------
+# Variáveis de ambiente
+# Configure no Dashboard: Workers & Pages > meucanto-web > Settings > Variables
+# ou via CLI: wrangler pages secret put <NOME> --project-name meucanto-web
+#
+#   PUBLIC_SUPABASE_URL
+#   PUBLIC_SUPABASE_ANON_KEY
+#   SUPABASE_SERVICE_ROLE_KEY
+#   CLOUDFLARE_STREAM_ACCOUNT_ID
+#   CLOUDFLARE_STREAM_API_TOKEN
+#   CLOUDFLARE_STREAM_SIGNING_KEY
+#   STRIPE_SECRET_KEY
+#   STRIPE_PUBLISHABLE_KEY
+#   STRIPE_WEBHOOK_SECRET
+#   STRIPE_PRICE_ID_MONTHLY
+#   PUBLIC_APP_URL
+# ------------------------------------------------------------

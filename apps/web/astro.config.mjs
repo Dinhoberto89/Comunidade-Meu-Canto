@@ -1,6 +1,11 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwind from '@astrojs/tailwind';
+import cloudflare from '@astrojs/cloudflare';
+import { fileURLToPath } from 'node:url';
+
+const uiSrc = fileURLToPath(new URL('../../packages/ui/src', import.meta.url));
+const sharedSrc = fileURLToPath(new URL('../../packages/shared/src', import.meta.url));
 
 export default defineConfig({
   site: 'https://meucanto.com.br',
@@ -10,14 +15,22 @@ export default defineConfig({
       applyBaseStyles: false,
     }),
   ],
-  output: 'static',
-  adapter: undefined,
+  // SSR no Cloudflare Pages Functions (necessário para auth/middleware/API routes)
+  output: 'server',
+  adapter: cloudflare({
+    imageService: 'passthrough',
+  }),
   vite: {
     resolve: {
-      alias: {
-        '@meucanto/ui': '/packages/ui/src/index.ts',
-        '@meucanto/shared': '/packages/shared/src/index.ts',
-      },
+      alias: [
+        // Estilos (mais específicos primeiro - a ordem importa no alias do Vite)
+        { find: '@meucanto/ui/global.css', replacement: `${uiSrc}/global.css` },
+        { find: '@meucanto/ui/tokens.css', replacement: `${uiSrc}/tokens/index.css` },
+        // Design System - componentes (React)
+        { find: '@meucanto/ui', replacement: `${uiSrc}/index.ts` },
+        // Tipos e utilitários compartilhados
+        { find: '@meucanto/shared', replacement: `${sharedSrc}/index.ts` },
+      ],
     },
     optimizeDeps: {
       include: ['@meucanto/ui'],

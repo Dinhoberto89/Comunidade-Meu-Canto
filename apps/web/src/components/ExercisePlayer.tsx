@@ -6,7 +6,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Button, Badge, Avatar } from '@meucanto/ui';
 import '@meucanto/ui/global.css';
-import '../../../styles/global.css';
+import '../styles/global.css';
 
 interface ExercisePlayerProps {
   exerciseId: string;

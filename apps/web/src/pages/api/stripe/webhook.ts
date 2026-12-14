@@ -3,8 +3,9 @@
    ============================================================ */
 
 import type { APIRoute } from 'astro';
-import { stripe, handleWebhookEvent, createServerClient } from '../../../lib/stripe/stripe';
-import { supabase } from '../../../lib/supabase/client';
+import type Stripe from 'stripe';
+import { stripe, handleWebhookEvent } from '../../../lib/stripe/stripe';
+import { createServerClient } from '../../../lib/supabase/client';
 
 export const POST: APIRoute = async ({ request }) => {
   const webhookSecret = import.meta.env.STRIPE_WEBHOOK_SECRET;

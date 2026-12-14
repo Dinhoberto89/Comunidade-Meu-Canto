@@ -49,6 +49,11 @@ storybook-static
 
 # Cloudflare
 .wrangler
+.dev.vars
+.dev.vars.*
+
+# Env (docker)
+.env.docker
 
 # Misc
 *.tsbuildinfo

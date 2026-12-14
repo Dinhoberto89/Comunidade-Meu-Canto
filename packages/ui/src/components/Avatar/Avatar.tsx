@@ -140,7 +140,8 @@ export const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(
         className={`mc-avatar-group ${className}`}
         style={{
           '--avatar-overlap': `${overlap}px`,
-        } as React.CSSProperties>
+        } as React.CSSProperties}
+      >
         {visibleChildren.map((child, index) =>
           React.isValidElement(child)
             ? React.cloneElement(child as React.ReactElement<AvatarProps>, {

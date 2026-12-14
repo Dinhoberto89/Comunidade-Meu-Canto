@@ -13,7 +13,7 @@ if (!stripeSecretKey) {
   console.warn('⚠️ STRIPE_SECRET_KEY not set. Payments will not work.');
 }
 
-export const stripe = new Stripe(stripeSecretKey || '', {
+export const stripe = new Stripe(stripeSecretKey || 'sk_test_placeholder', {
   apiVersion: '2024-04-10',
   typescript: true,
 });

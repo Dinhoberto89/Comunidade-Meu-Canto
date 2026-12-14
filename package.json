@@ -4,18 +4,17 @@
   "private": true,
   "description": "Comunidade Meu Canto - Plataforma de ensino de canto online",
   "scripts": {
-    "dev": "pnpm --filter web dev",
-    "build": "pnpm run build --filter=web --filter=ui",
-    "build:web": "pnpm --filter web build",
-    "build:ui": "pnpm --filter ui build",
-    "lint": "pnpm run lint --filter=web --filter=ui",
+    "dev": "pnpm --filter @meucanto/web dev",
+    "build": "pnpm --filter @meucanto/ui build && pnpm --filter @meucanto/web build",
+    "build:web": "pnpm --filter @meucanto/web build",
+    "build:ui": "pnpm --filter @meucanto/ui build",
+    "lint": "pnpm --filter @meucanto/web lint && pnpm --filter @meucanto/ui lint",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css,astro}\"",
-    "check-types": "pnpm run check-types --filter=web --filter=ui",
-    "storybook": "pnpm --filter ui storybook",
-    "db:push": "pnpm --filter web db:push",
-    "db:studio": "pnpm --filter web db:studio",
-    "test": "pnpm run test --filter=web --filter=ui",
-    "clean": "pnpm --filter web clean && pnpm --filter ui clean && rm -rf node_modules"
+    "check-types": "pnpm --filter @meucanto/web check-types",
+    "storybook": "pnpm --filter @meucanto/ui storybook",
+    "db:push": "pnpm --filter @meucanto/web db:push",
+    "db:studio": "pnpm --filter @meucanto/web db:studio",
+    "clean": "pnpm --filter @meucanto/web clean && pnpm --filter @meucanto/ui clean && rm -rf node_modules"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
