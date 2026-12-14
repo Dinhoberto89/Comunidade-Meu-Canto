@@ -28,6 +28,8 @@ export default defineConfig({
         { find: '@meucanto/ui/tokens.css', replacement: `${uiSrc}/tokens/index.css` },
         // Design System - componentes (React)
         { find: '@meucanto/ui', replacement: `${uiSrc}/index.ts` },
+        // Libs do app
+        { find: '@meucanto/lib', replacement: `${fileURLToPath(new URL('./src/lib', import.meta.url))}` },
         // Tipos e utilitários compartilhados
         { find: '@meucanto/shared', replacement: `${sharedSrc}/index.ts` },
       ],

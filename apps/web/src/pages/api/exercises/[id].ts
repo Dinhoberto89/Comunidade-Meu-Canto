@@ -3,7 +3,8 @@
    ============================================================ */
 
 import type { APIRoute } from 'astro';
-import { supabase } from '../../../lib/supabase/client';
+import { supabase } from '@meucanto/lib/supabase/client';
+import { createPresignedDownloadUrl } from '@meucanto/lib/cloudflare/r2';
 
 /* ---- GET EXERCISE ---- */
 export const GET: APIRoute = async ({ params, locals }) => {
@@ -61,6 +62,25 @@ export const GET: APIRoute = async ({ params, locals }) => {
 
       // Add assignment info to exercise
       (exercise as any).my_assignment = assignment;
+    }
+
+    // Generate signed URLs for materials (R2)
+    if (exercise.materials && exercise.materials.length > 0) {
+      exercise.materials = await Promise.all(
+        exercise.materials.map(async (m: any) => {
+          try {
+            const urlObj = new URL(m.file_url);
+            const key = urlObj.pathname.split('/').slice(1).join('/');
+            const signedUrl = await createPresignedDownloadUrl(key, {
+              expiresIn: 3600,
+              fileName: m.name,
+            });
+            return { ...m, signed_url: signedUrl };
+          } catch {
+            return m;
+          }
+        })
+      );
     }
 
     // If video requires signed URL, generate it

@@ -1,9 +1,8 @@
-# ============================================================
--- SUPABASE CONFIG
-# ============================================================
+# Supabase local development config
+# This file is used by `supabase` CLI for local dev
 
 [project]
-id = "your-project-ref"
+id = "lmirwydgbqbjeengxsoi"
 name = "meucanto"
 
 [api]
@@ -40,11 +39,6 @@ max_frequency = "10s"
 [auth.email]
 enabled = true
 double_confirm_changes = true
-confirm_template = "templates/auth/confirm.html"
-recovery_template = "templates/auth/recovery.html"
-invite_template = "templates/auth/invite.html"
-magic_link_template = "templates/auth/magic_link.html"
-email_change_template = "templates/auth/email_change.html"
 
 [auth.sms]
 enabled = false

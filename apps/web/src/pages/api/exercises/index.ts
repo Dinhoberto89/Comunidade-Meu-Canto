@@ -3,7 +3,7 @@
    ============================================================ */
 
 import type { APIRoute } from 'astro';
-import { supabase } from '../../../lib/supabase/client';
+import { supabase } from '@meucanto/lib/supabase/client';
 
 /* ---- GET EXERCISES (with filters) ---- */
 export const GET: APIRoute = async ({ url, locals }) => {
