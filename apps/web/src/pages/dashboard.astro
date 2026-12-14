@@ -1,0 +1,26 @@
+---
+/* ============================================================
+   STUDENT DASHBOARD PAGE
+   ============================================================ */
+
+import DashboardLayout from '../layouts/DashboardLayout.astro';
+import StudentDashboard from '../components/StudentDashboard';
+import '../styles/global.css';
+---
+
+<DashboardLayout
+  user={{
+    name: 'Ana Costa',
+    email: 'ana@email.com',
+    initials: 'AC',
+  }}
+  navigation={[
+    { href: '/dashboard', label: 'Início', icon: 'M3 11l9-8 9 8M5 10v10h14V10', badge: 0 },
+    { href: '/dashboard/exercises', label: 'Meus Exercícios', icon: 'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zM12 2a10 10 0 0 1 10 10c0 2.21-1.79 4-4 4S8 14.21 8 12 9.79 2 12 2z', badge: 3 },
+    { href: '/dashboard/materials', label: 'Materiais', icon: 'M14 3H6v18h12V9zM14 3v6h6M9 14h6M9 17h4', badge: 0 },
+    { href: '/dashboard/profile', label: 'Meu Perfil', icon: 'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zM12 2a10 10 0 0 1 10 10c0 2.21-1.79 4-4 4S8 14.21 8 12 9.79 2 12 2z', badge: 0 },
+  ]}
+  currentPath="/dashboard"
+>
+  <StudentDashboard client:load />
+</DashboardLayout>

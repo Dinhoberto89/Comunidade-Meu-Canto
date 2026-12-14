@@ -1,0 +1,363 @@
+---
+/* ============================================================
+   LANDING PAGE
+   ============================================================ */
+
+import Layout from '../layouts/Layout.astro';
+import '../styles/global.css';
+---
+
+<Layout title="Comunidade Meu Canto · Sua voz encontra seu caminho" description="Plataforma online de ensino de canto com aulas, exercícios em vídeo, áudios e teoria musical. Estude no seu ritmo com acompanhamento personalizado.">
+
+  <!-- Hero Section -->
+  <section class="min-h-screen flex items-center justify-center px-6 relative overflow-hidden">
+    <!-- Background glow effects -->
+    <div class="fixed inset-0 pointer-events-none z-0" style="background:
+      radial-gradient(ellipse 60% 50% at 15% 10%, rgba(74,123,200,0.16), transparent 60%),
+      radial-gradient(ellipse 50% 45% at 85% 90%, rgba(217,185,110,0.07), transparent 55%),
+      radial-gradient(ellipse 40% 35% at 90% 20%, rgba(122,168,232,0.08), transparent 60%);
+    "></div>
+
+    <div class="container relative z-10 py-20">
+      <div class="max-w-4xl mx-auto text-center">
+        <!-- Brand -->
+        <div class="inline-flex items-center gap-4 mb-8 animate-slide-up">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-[#4A7BC8] to-[#3D5A85] grid place-items-center text-white shadow-[0_4px_18px_-6px_rgba(74,123,200,0.6)] transition-transform duration-400 hover:rotate-[-5deg] hover:scale-105">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4Z"/>
+              <path d="M19 11a7 7 0 0 1-14 0"/>
+              <path d="M12 18v3"/>
+              <path d="M8 21h8"/>
+            </svg>
+          </div>
+          <div class="text-left">
+            <span class="text-lg font-bold text-white font-display tracking-tight">Comunidade Meu Canto</span>
+            <div class="text-xs font-medium text-[#7B8CA8] tracking-wide mt-0.5">Estúdio Vocal</div>
+          </div>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="font-display font-extrabold tracking-tighter text-5xl md:text-6xl lg:text-7xl leading-[1.02] text-white mb-6 animate-slide-up" style="animation-delay: 0.1s;">
+          Sua voz<br>
+          encontra seu <span class="bg-gradient-to-r from-[#A9C9F5] to-[#D9B96E] bg-clip-text text-transparent">caminho</span>.
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="text-lg md:text-xl text-[#B8C4D8] max-w-2xl mx-auto mb-12 animate-slide-up" style="animation-delay: 0.2s; line-height: 1.7;">
+          Um espaço leve para estudar canto com cuidado, técnica e acompanhamento próximo.
+          Aulas, exercícios em vídeo, áudios guiados e teoria musical — tudo no seu ritmo.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 animate-slide-up" style="animation-delay: 0.3s;">
+          <a href="/auth/login" class="w-full sm:w-auto px-8 py-3.5 bg-[#D9B96E] text-[#061020] font-semibold rounded-full text-base transition-all duration-300 hover:bg-[#E8CD92] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(217,185,110,0.6)]">
+            Entrar na plataforma
+          </a>
+          <a href="/auth/register" class="w-full sm:w-auto px-8 py-3.5 border border-[#7DA8E8] text-[#7DA8E8] font-semibold rounded-full text-base transition-all duration-300 hover:bg-[#4A7BC8] hover:text-white hover:border-transparent">
+            Solicitar acesso
+          </a>
+        </div>
+
+        <!-- Trust indicators -->
+        <div class="mt-16 flex flex-wrap items-center justify-center gap-8 text-[#4F5F7A] text-sm animate-fade-in" style="animation-delay: 0.4s;">
+          <span class="flex items-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+            Área segura e privada
+          </span>
+          <span class="flex items-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <path d="M8 21h8M12 17v-5"/>
+            </svg>
+            Acesso em qualquer dispositivo
+          </span>
+          <span class="flex items-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M21 12V7H5V21"/>
+              <path d="M21 7l-5 5 5 5"/>
+            </svg>
+            Suporte do professor
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce" style="animation-duration: 2s;">
+      <svg class="w-6 h-6 text-[#4F5F7A]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 5v14M19 12l-7 7-7-7"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-20 px-6 bg-gradient-to-b from-transparent via-[#0F1F38]/50 to-transparent">
+    <div class="container">
+      <header class="page-header text-center max-w-3xl mx-auto mb-16">
+        <span class="page-header__eyebrow text-[#D9B96E] font-medium tracking-wider">O que você encontra</span>
+        <h2 class="page-header__title">Ferramentas para evoluir sua voz</h2>
+        <p class="page-header__subtitle">Uma plataforma completa desenhada para cantores de todos os níveis</p>
+      </header>
+
+      <div class="grid-auto-fit">
+        <!-- Feature 1 -->
+        <article class="group p-7 rounded-2xl border border-transparent transition-all duration-400 cursor-pointer animate-slide-up"
+          style="background: linear-gradient(160deg, rgba(20,42,71,0.4) 0%, rgba(15,31,56,0.2) 100%);">
+          <div class="w-11 h-11 rounded-xl bg-[#4A7BC8]/12 grid place-items-center text-[#7DA8E8] mb-5 transition-all duration-400 group-hover:bg-[#4A7BC8]/22 group-hover:scale-105 group-hover:rotate-[-4deg]">
+            <svg class="w-5 h-5 stroke-[1.6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="6" width="14" height="12" rx="2"/>
+              <path d="M16 10l6-3v10l-6-3z"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl tracking-tight text-white mb-3">Vídeo-aulas exclusivas</h3>
+          <p class="text-[#7B8CA8] text-base leading-relaxed mb-5 min-h-[42px]">Execução detalhada de cada exercício com múltiplos ângulos, legendas técnicas e proteção de conteúdo.</p>
+          <div class="flex gap-4 pt-4 border-t border-[#7DA8E8]/10 text-xs text-[#7B8CA8] font-medium flex-wrap">
+            <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-[#4F5F7A] stroke-[1.8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 10-20 min</span>
+            <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-[#4F5F7A] stroke-[1.8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> Repetições guiadas</span>
+          </div>
+        </article>
+
+        <!-- Feature 2 -->
+        <article class="group p-7 rounded-2xl border border-transparent transition-all duration-400 cursor-pointer animate-slide-up"
+          style="background: linear-gradient(160deg, rgba(20,42,71,0.4) 0%, rgba(15,31,56,0.2) 100%); animation-delay: 0.1s;">
+          <div class="w-11 h-11 rounded-xl bg-[#4A7BC8]/12 grid place-items-center text-[#7DA8E8] mb-5 transition-all duration-400 group-hover:bg-[#4A7BC8]/22 group-hover:scale-105 group-hover:rotate-[-4deg]">
+            <svg class="w-5 h-5 stroke-[1.6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12h2"/><path d="M7 8v8"/><path d="M11 5v14"/><path d="M15 9v6"/><path d="M19 6v12"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl tracking-tight text-white mb-3">Áudios de acompanhamento</h3>
+          <p class="text-[#7B8CA8] text-base leading-relaxed mb-5 min-h-[42px]">Trilhas de piano, escalas e backing tracks com controle de velocidade (0.5x a 2x), onda visual e loop automático.</p>
+          <div class="flex gap-4 pt-4 border-t border-[#7DA8E8]/10 text-xs text-[#7B8CA8] font-medium flex-wrap">
+            <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-[#4F5F7A] stroke-[1.8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Velocidade ajustável</span>
+            <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-[#4F5F7A] stroke-[1.8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg> Loop infinito</span>
+          </div>
+        </article>
+
+        <!-- Feature 3 -->
+        <article class="group p-7 rounded-2xl border border-transparent transition-all duration-400 cursor-pointer animate-slide-up"
+          style="background: linear-gradient(160deg, rgba(20,42,71,0.4) 0%, rgba(15,31,56,0.2) 100%); animation-delay: 0.2s;">
+          <div class="w-11 h-11 rounded-xl bg-[#4A7BC8]/12 grid place-items-center text-[#7DA8E8] mb-5 transition-all duration-400 group-hover:bg-[#4A7BC8]/22 group-hover:scale-105 group-hover:rotate-[-4deg]">
+            <svg class="w-5 h-5 stroke-[1.6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 3H6v18h12V9z"/><path d="M14 3v6h6"/><path d="M9 14h6M9 17h4"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl tracking-tight text-white mb-3">Materiais de apoio (PDF)</h3>
+          <p class="text-[#7B8CA8] text-base leading-relaxed mb-5 min-h-[42px]">Apostilas, partituras, guias técnicos e fichas de estudo para download — organizados por exercício.</p>
+          <div class="flex gap-4 pt-4 border-t border-[#7DA8E8]/10 text-xs text-[#7B8CA8] font-medium flex-wrap">
+            <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-[#4F5F7A] stroke-[1.8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg> Download seguro</span>
+            <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-[#4F5F7A] stroke-[1.8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Sempre atualizado</span>
+          </div>
+        </article>
+
+        <!-- Feature 4 -->
+        <article class="group p-7 rounded-2xl border border-transparent transition-all duration-400 cursor-pointer animate-slide-up"
+          style="background: linear-gradient(160deg, rgba(20,42,71,0.4) 0%, rgba(15,31,56,0.2) 100%); animation-delay: 0.3s;">
+          <div class="w-11 h-11 rounded-xl bg-[#D9B96E]/12 grid place-items-center text-[#D9B96E] mb-5 transition-all duration-400 group-hover:bg-[#D9B96E]/22 group-hover:scale-105 group-hover:rotate-[-4deg]">
+            <svg class="w-5 h-5 stroke-[1.6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl tracking-tight text-white mb-3">Exercícios personalizados</h3>
+          <p class="text-[#7B8CA8] text-base leading-relaxed mb-5 min-h-[42px]">Seu professor atribui exercícios específicos para seu nível e objetivos. Acompanhe seu progresso dia a dia.</p>
+          <div class="flex gap-4 pt-4 border-t border-[#7DA8E8]/10 text-xs text-[#7B8CA8] font-medium flex-wrap">
+            <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-[#4F5F7A] stroke-[1.8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12l5 5L20 6"/></svg> Atribuição individual</span>
+            <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-[#4F5F7A] stroke-[1.8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg> Progresso visual</span>
+          </div>
+        </article>
+
+        <!-- Feature 5 -->
+        <article class="group p-7 rounded-2xl border border-transparent transition-all duration-400 cursor-pointer animate-slide-up"
+          style="background: linear-gradient(160deg, rgba(20,42,71,0.4) 0%, rgba(15,31,56,0.2) 100%); animation-delay: 0.4s;">
+          <div class="w-11 h-11 rounded-xl bg-[#4A7BC8]/12 grid place-items-center text-[#7DA8E8] mb-5 transition-all duration-400 group-hover:bg-[#4A7BC8]/22 group-hover:scale-105 group-hover:rotate-[-4deg]">
+            <svg class="w-5 h-5 stroke-[1.6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl tracking-tight text-white mb-3">Teoria musical aplicada</h3>
+          <p class="text-[#7B8CA8] text-base leading-relaxed mb-5 min-h-[42px]">Conceitos de harmonia, ritmo, percepção e análise vocal explicados de forma prática para cantores.</p>
+          <div class="flex gap-4 pt-4 border-t border-[#7DA8E8]/10 text-xs text-[#7B8CA8] font-medium flex-wrap">
+            <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-[#4F5F7A] stroke-[1.8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 14h6M9 17h4"/></svg> Linguagem simples</span>
+            <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-[#4F5F7A] stroke-[1.8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> No seu tempo</span>
+          </div>
+        </article>
+
+        <!-- Feature 6 -->
+        <article class="group p-7 rounded-2xl border border-transparent transition-all duration-400 cursor-pointer animate-slide-up"
+          style="background: linear-gradient(160deg, rgba(20,42,71,0.4) 0%, rgba(15,31,56,0.2) 100%); animation-delay: 0.5s;">
+          <div class="w-11 h-11 rounded-xl bg-[#5A8F6B]/12 grid place-items-center text-[#5A8F6B] mb-5 transition-all duration-400 group-hover:bg-[#5A8F6B]/22 group-hover:scale-105 group-hover:rotate-[-4deg]">
+            <svg class="w-5 h-5 stroke-[1.6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 12l5 5L20 6"/>
+            </svg>
+          </div>
+          <h3 class="font-display font-bold text-xl tracking-tight text-white mb-3">Lembretes e rotina</h3>
+          <p class="text-[#7B8CA8] text-base leading-relaxed mb-5 min-h-[42px]">Notificações personalizadas para manter a constância nos estudos. Seu professor pode enviar recados individuais ou para todos.</p>
+          <div class="flex gap-4 pt-4 border-t border-[#7DA8E8]/10 text-xs text-[#7B8CA8] font-medium flex-wrap">
+            <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-[#4F5F7A] stroke-[1.8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Agendamento flexível</span>
+            <span class="flex items-center gap-1.5"><svg class="w-3.5 h-3.5 text-[#4F5F7A] stroke-[1.8]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12H9M16 17l5-5-5-5"/></svg> Individual ou grupo</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="py-20 px-6">
+    <div class="container">
+      <header class="page-header text-center max-w-3xl mx-auto mb-16">
+        <span class="page-header__eyebrow text-[#D9B96E] font-medium tracking-wider">Como funciona</span>
+        <h2 class="page-header__title">Simples como deve ser</h2>
+        <p class="page-header__subtitle">Do cadastro à prática diária em poucos passos</p>
+      </header>
+
+      <div class="grid-3 md:grid-3 gap-6">
+        <article class="text-center p-6 relative">
+          <div class="w-16 h-16 rounded-2xl bg-[#4A7BC8]/15 grid place-items-center text-[#7DA8E8] mx-auto mb-6 text-2xl font-display font-bold">01</div>
+          <h3 class="font-display font-bold text-xl text-white mb-3">Cadastre-se</h3>
+          <p class="text-[#B8C4D8]">Solicite seu acesso. Seu professor aprova e você recebe login e senha.</p>
+        </article>
+
+        <article class="text-center p-6 relative">
+          <div class="w-16 h-16 rounded-2xl bg-[#D9B96E]/15 grid place-items-center text-[#D9B96E] mx-auto mb-6 text-2xl font-display font-bold">02</div>
+          <h3 class="font-display font-bold text-xl text-white mb-3">Acesse a plataforma</h3>
+          <p class="text-[#B8C4D8]">Entre no painel do aluno. Seus exercícios personalizados já estarão lá.</p>
+        </article>
+
+        <article class="text-center p-6 relative">
+          <div class="w-16 h-16 rounded-2xl bg-[#5A8F6B]/15 grid place-items-center text-[#5A8F6B] mx-auto mb-6 text-2xl font-display font-bold">03</div>
+          <h3 class="font-display font-bold text-xl text-white mb-3">Estude e evolua</h3>
+          <p class="text-[#B8C4D8]">Assista aos vídeos, pratique com os áudios, baixe os PDFs. Acompanhe seu progresso.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 px-6 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#4A7BC8]/10 via-transparent to-[#D9B96E]/10"></div>
+    <div class="container relative z-10">
+      <div class="max-w-3xl mx-auto text-center p-10 md:p-16 rounded-3xl border border-[#7DA8E8]/20"
+        style="background: linear-gradient(160deg, rgba(20,42,71,0.6) 0%, rgba(15,31,56,0.4) 100%);">
+        <h2 class="font-display font-extrabold text-3xl md:text-4xl tracking-tighter text-white mb-5">
+          Pronto para começar?
+        </h2>
+        <p class="text-lg text-[#B8C4D8] mb-8 max-w-xl mx-auto">
+          Solicite seu acesso agora e comece a estudar com a Comunidade Meu Canto.
+          Seu professor entrará em contato para liberar sua conta.
+        </p>
+        <a href="/auth/register" class="inline-flex items-center justify-center gap-3 px-8 py-3.5 bg-[#D9B96E] text-[#061020] font-semibold rounded-full text-base transition-all duration-300 hover:bg-[#E8CD92] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(217,185,110,0.6)]">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          Quero fazer parte
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 px-6 border-t border-[#7DA8E8]/10">
+    <div class="container">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-[#4A7BC8] to-[#3D5A85] grid place-items-center text-white">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4Z"/>
+              <path d="M19 11a7 7 0 0 1-14 0"/>
+              <path d="M12 18v3"/>
+              <path d="M8 21h8"/>
+            </svg>
+          </div>
+          <div>
+            <p class="font-display font-bold text-white">Comunidade Meu Canto</p>
+            <p class="text-xs text-[#7B8CA8]">Estúdio Vocal</p>
+          </div>
+        </div>
+
+        <nav class="flex flex-wrap items-center justify-center gap-6 text-sm text-[#7B8CA8]">
+          <a href="/auth/login" class="hover:text-[#D9B96E] transition-colors">Entrar</a>
+          <a href="/auth/register" class="hover:text-[#D9B96E] transition-colors">Cadastrar</a>
+          <a href="#contato" class="hover:text-[#D9B96E] transition-colors">Contato</a>
+          <a href="#privacidade" class="hover:text-[#D9B96E] transition-colors">Privacidade</a>
+        </nav>
+
+        <p class="text-xs text-[#4F5F7A] text-center md:text-right">
+          © 2026 Comunidade Meu Canto. Todos os direitos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+</Layout>
+
+<script is:inline>
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Intersection Observer for animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animate-in');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.animate-slide-up, .animate-fade-in').forEach(el => {
+    observer.observe(el);
+  });
+</script>
+
+<style is:global>
+  /* Animation classes */
+  .animate-slide-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .animate-slide-up.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .animate-fade-in {
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+  }
+
+  .animate-fade-in.animate-in {
+    opacity: 1;
+  }
+
+  .animate-bounce {
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-10px); }
+    60% { transform: translateY(-5px); }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-slide-up,
+    .animate-fade-in,
+    .animate-bounce {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+  }
+</style>

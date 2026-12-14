@@ -1,0 +1,142 @@
+/* ============================================================
+   BADGE STYLES
+   ============================================================ */
+
+.mc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  font-family: var(--font-ui);
+  font-weight: var(--font-weight-medium);
+  border-radius: var(--radius-full);
+  white-space: nowrap;
+  line-height: 1;
+  transition: var(--transition-colors);
+}
+
+/* ---- SIZES ---- */
+.mc-badge--sm {
+  padding: 0.125rem 0.5rem;
+  font-size: var(--text-xs);
+  gap: 0.25rem;
+}
+
+.mc-badge--md {
+  padding: 0.375rem 0.875rem;
+  font-size: var(--text-xs);
+  gap: 0.375rem;
+}
+
+.mc-badge--lg {
+  padding: 0.5rem 1rem;
+  font-size: var(--text-sm);
+  gap: 0.5rem;
+}
+
+/* ---- VARIANTS ---- */
+.mc-badge--default {
+  background: var(--color-bg-elevated);
+  color: var(--color-text-soft);
+  border: 1px solid var(--color-line);
+}
+
+.mc-badge--gold {
+  background: var(--color-warning-soft);
+  color: var(--color-gold);
+  border: 1px solid rgba(217, 185, 110, 0.22);
+}
+
+.mc-badge--blue {
+  background: var(--color-info-soft);
+  color: var(--color-blue-bright);
+  border: 1px solid rgba(74, 123, 200, 0.18);
+}
+
+.mc-badge--success {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+  border: 1px solid rgba(90, 143, 107, 0.22);
+}
+
+.mc-badge--warning {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+  border: 1px solid rgba(217, 185, 110, 0.22);
+}
+
+.mc-badge--error {
+  background: var(--color-error-soft);
+  color: var(--color-error);
+  border: 1px solid rgba(200, 80, 80, 0.25);
+}
+
+.mc-badge--outline {
+  background: transparent;
+  color: var(--color-text-dim);
+  border: 1px solid var(--color-line);
+}
+
+/* ---- DOT ---- */
+.mc-badge--dot {
+  padding-left: 0.5rem;
+}
+
+.mc-badge--dot.mc-badge--sm {
+  padding-left: 0.375rem;
+}
+
+.mc-badge--dot.mc-badge--lg {
+  padding-left: 0.75rem;
+}
+
+.mc-badge__dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: var(--badge-dot-color, currentColor);
+  flex-shrink: 0;
+}
+
+.mc-badge--sm .mc-badge__dot {
+  width: 0.25rem;
+  height: 0.25rem;
+}
+
+.mc-badge--lg .mc-badge__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+/* ---- REMOVABLE ---- */
+.mc-badge--removable {
+  padding-right: 0.5rem;
+}
+
+.mc-badge__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-left: 0.25rem;
+  border-radius: 50%;
+  color: inherit;
+  opacity: 0.6;
+  transition: var(--transition-colors);
+}
+
+.mc-badge__remove:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mc-badge__remove:focus-visible {
+  outline: 2px solid var(--color-blue-glow);
+  outline-offset: 2px;
+}
+
+.mc-badge__content {
+  display: flex;
+  align-items: center;
+}

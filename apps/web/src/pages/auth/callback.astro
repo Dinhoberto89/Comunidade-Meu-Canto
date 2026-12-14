@@ -1,0 +1,116 @@
+---
+/* ============================================================
+   AUTH CALLBACK - Handles Supabase OAuth/email confirmations
+   ============================================================ */
+
+import Layout from '../../layouts/Layout.astro';
+import '../../styles/global.css';
+
+const { code, error, error_description, next } = Astro.url.searchParams;
+
+const redirectTo = next || '/dashboard';
+---
+
+<Layout title="Autenticando..." description="Processando autenticação">
+
+  <div class="min-h-screen flex items-center justify-center px-6 relative z-10" style="background:
+    radial-gradient(ellipse 60% 50% at 15% 10%, rgba(74,123,200,0.16), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 85% 90%, rgba(217,185,110,0.07), transparent 55%),
+    radial-gradient(ellipse 40% 35% at 90% 20%, rgba(122,168,232,0.08), transparent 60%);
+  ">
+    <div class="text-center max-w-md animate-fade-in">
+      {error ? (
+        <div class="space-y-6">
+          <div class="w-16 h-16 rounded-full bg-[#E89090]/15 grid place-items-center text-[#E89090] mx-auto mb-6">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="15" y1="9" x2="9" y2="15"/>
+              <line x1="9" y1="9" x2="15" y2="15"/>
+            </svg>
+          </div>
+          <h1 class="font-display font-bold text-2xl text-white">Erro na autenticação</h1>
+          <p class="text-[#B8C4D8]">{error_description || error}</p>
+          <a href="/auth/login" class="inline-flex items-center gap-2 px-6 py-3 bg-[#4A7BC8] text-white font-semibold rounded-full text-sm transition-colors hover:bg-[#7DA8E8]">
+            Tentar novamente
+          </a>
+        </div>
+      ) : code ? (
+        <div class="space-y-6">
+          <div class="w-16 h-16 rounded-full bg-[#4A7BC8]/15 grid place-items-center text-[#7DA8E8] mx-auto mb-6 animate-pulse">
+            <svg class="w-8 h-8 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+              <circle cx="12" cy="12" r="10" stroke="#4A7BC8" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="31.4 31.4" style="opacity:0.3"/>
+              <path d="M12 2a10 10 0 0 1 10 10" stroke="#D9B96E" strokeWidth="2.5" strokeLinecap="round"/>
+            </svg>
+          </div>
+          <h1 class="font-display font-bold text-2xl text-white">Autenticando...</h1>
+          <p class="text-[#B8C4D8]">Redirecionando para a plataforma</p>
+        </div>
+      ) : (
+        <div class="space-y-6">
+          <div class="w-16 h-16 rounded-full bg-[#5A8F6B]/15 grid place-items-center text-[#5A8F6B] mx-auto mb-6">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+              <polyline points="22 4 12 14.01 9 11.01"/>
+            </svg>
+          </div>
+          <h1 class="font-display font-bold text-2xl text-white">Sessão iniciada</h1>
+          <p class="text-[#B8C4D8]">Bem-vindo à Comunidade Meu Canto</p>
+        </div>
+      )}
+    </div>
+  </div>
+
+</Layout>
+
+<script is:inline>
+  // Handle Supabase auth code exchange
+  if (window.location.search.includes('code=')) {
+    const code = new URLSearchParams(window.location.search).get('code');
+    const next = new URLSearchParams(window.location.search).get('next') || '/dashboard';
+
+    // Exchange code for session
+    fetch('/api/auth/exchange', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ code })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.success) {
+        window.location.href = next;
+      } else {
+        console.error('Auth exchange failed:', data.error);
+        window.location.href = `/auth/login?error=${encodeURIComponent(data.error || 'Falha na autenticação')}`;
+      }
+    })
+    .catch(err => {
+      console.error('Auth error:', err);
+      window.location.href = '/auth/login?error=Erro%20de%20conex%C3%A3o';
+    });
+  } else if (!window.location.search.includes('error=')) {
+    // No code, no error - might be already logged in
+    setTimeout(() => {
+      window.location.href = '/dashboard';
+    }, 1500);
+  }
+</script>
+
+<style is:global>
+  .animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .animate-spin {
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+</style>

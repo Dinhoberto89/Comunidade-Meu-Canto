@@ -1,0 +1,17 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@meucanto/ui": ["../packages/ui/src/index.ts"],
+      "@meucanto/ui/*": ["../packages/ui/src/*"],
+      "@meucanto/shared": ["../packages/shared/src/index.ts"],
+      "@meucanto/shared/*": ["../packages/shared/src/*"]
+    },
+    "strictNullChecks": true,
+    "noUncheckedIndexedAccess": true
+  },
+  "include": ["src/**/*", "astro.config.mjs", "tailwind.config.mjs"],
+  "exclude": ["node_modules", "dist"]
+}

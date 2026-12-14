@@ -1,0 +1,58 @@
+/* ============================================================
+   DESIGN TOKENS - CORES
+   Baseado no esboço original, expandido para sistema completo
+   ============================================================ */
+
+:root {
+  /* ---------- BACKGROUNDS ---------- */
+  --color-bg-deep: #061020;
+  --color-bg: #0A1526;
+  --color-bg-soft: #0F1F38;
+  --color-bg-elevated: #142A47;
+  --color-bg-hover: rgba(20, 42, 71, 0.7);
+  --color-bg-active: rgba(20, 42, 71, 0.9);
+
+  /* ---------- BRAND COLORS ---------- */
+  --color-blue-glow: #4A7BC8;
+  --color-blue-bright: #7DA8E8;
+  --color-blue-soft: #3D5A85;
+  --color-blue-deep: #2A456B;
+
+  --color-gold: #D9B96E;
+  --color-gold-soft: #E8CD92;
+  --color-gold-deep: #B8964E;
+
+  /* ---------- TEXT ---------- */
+  --color-text: #EEF2F8;
+  --color-text-soft: #B8C4D8;
+  --color-text-dim: #7B8CA8;
+  --color-text-faint: #4F5F7A;
+  --color-text-inverse: #061020;
+
+  /* ---------- BORDERS / LINES ---------- */
+  --color-line: rgba(125, 168, 232, 0.10);
+  --color-line-soft: rgba(125, 168, 232, 0.06);
+  --color-line-strong: rgba(125, 168, 232, 0.20);
+
+  /* ---------- SEMANTIC COLORS ---------- */
+  --color-success: #5A8F6B;
+  --color-success-soft: rgba(90, 143, 107, 0.15);
+  --color-success-strong: #4A7A58;
+
+  --color-warning: #D9B96E;
+  --color-warning-soft: rgba(217, 185, 110, 0.15);
+  --color-warning-strong: #B8964E;
+
+  --color-error: #E89090;
+  --color-error-soft: rgba(232, 144, 144, 0.15);
+  --color-error-strong: #D46B6B;
+
+  --color-info: #7DA8E8;
+  --color-info-soft: rgba(125, 168, 232, 0.15);
+  --color-info-strong: #4A7BC8;
+
+  /* ---------- OVERLAYS ---------- */
+  --color-overlay-light: rgba(6, 16, 32, 0.75);
+  --color-overlay-dark: rgba(6, 16, 32, 0.9);
+  --color-backdrop: rgba(6, 16, 32, 0.6);
+}

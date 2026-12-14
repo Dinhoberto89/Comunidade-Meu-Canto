@@ -1,0 +1,95 @@
+/* ============================================================
+   DESIGN TOKENS - BORDAS, RAIOS, SOMBRAS, TRANSIÇÕES
+   ============================================================ */
+
+:root {
+  /* ---------- BORDER RADIUS ---------- */
+  --radius-none: 0;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-2xl: 22px;
+  --radius-full: 9999px;
+
+  /* Component specific */
+  --radius-button: var(--radius-full);
+  --radius-card: var(--radius-xl);
+  --radius-input: var(--radius-md);
+  --radius-modal: var(--radius-2xl);
+  --radius-avatar: var(--radius-lg);
+  --radius-badge: var(--radius-full);
+  --radius-tooltip: var(--radius-md);
+
+  /* ---------- BORDER WIDTHS ---------- */
+  --border-width-thin: 1px;
+  --border-width-normal: 1px;
+  --border-width-thick: 2px;
+
+  /* ---------- SHADOWS ---------- */
+  /* Elevation system */
+  --shadow-xs: 0 1px 2px -1px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 2px 4px -2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 16px -8px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 32px -12px rgba(0, 0, 0, 0.45);
+  --shadow-xl: 0 24px 48px -16px rgba(0, 0, 0, 0.5);
+  --shadow-2xl: 0 40px 80px -20px rgba(0, 0, 0, 0.6);
+
+  /* Colored shadows */
+  --shadow-blue-sm: 0 4px 12px -6px rgba(74, 123, 200, 0.5);
+  --shadow-blue-md: 0 8px 20px -8px rgba(74, 123, 200, 0.5);
+  --shadow-blue-lg: 0 16px 32px -12px rgba(74, 123, 200, 0.4);
+
+  --shadow-gold-sm: 0 4px 12px -6px rgba(217, 185, 110, 0.5);
+  --shadow-gold-md: 0 8px 20px -8px rgba(217, 185, 110, 0.5);
+  --shadow-gold-lg: 0 16px 32px -12px rgba(217, 185, 110, 0.4);
+
+  --shadow-error-sm: 0 4px 12px -6px rgba(200, 80, 80, 0.4);
+  --shadow-success-sm: 0 4px 12px -6px rgba(90, 143, 107, 0.4);
+
+  /* Inner shadows */
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --shadow-inset-strong: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+
+  /* ---------- TRANSITIONS ---------- */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+  --duration-fast: 120ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+  --duration-slower: 600ms;
+
+  /* Composite transitions */
+  --transition-fast: all var(--duration-fast) var(--ease-out);
+  --transition-normal: all var(--duration-normal) var(--ease-in-out);
+  --transition-slow: all var(--duration-slow) var(--ease-in-out);
+  --transition-transform: transform var(--duration-normal) var(--ease-spring);
+  --transition-colors: background-color var(--duration-fast) var(--ease-out),
+                       border-color var(--duration-fast) var(--ease-out),
+                       color var(--duration-fast) var(--ease-out);
+  --transition-shadow: box-shadow var(--duration-normal) var(--ease-out);
+
+  /* ---------- Z-INDEX ---------- */
+  --z-base: 0;
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-fixed: 30;
+  --z-modal-backdrop: 40;
+  --z-modal: 50;
+  --z-popover: 60;
+  --z-tooltip: 70;
+  --z-toast: 80;
+  --z-max: 9999;
+
+  /* ---------- BREAKPOINTS (para uso em JS/CSS) ---------- */
+  --bp-sm: 480px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  --bp-2xl: 1536px;
+}

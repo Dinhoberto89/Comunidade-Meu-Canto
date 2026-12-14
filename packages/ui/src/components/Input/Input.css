@@ -1,0 +1,235 @@
+/* ============================================================
+   INPUT / TEXTAREA / SELECT STYLES
+   ============================================================ */
+
+.mc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mc-field--full-width {
+  width: 100%;
+}
+
+.mc-field__label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-dim);
+  letter-spacing: var(--tracking-wide);
+}
+
+.mc-field__hint {
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-normal);
+  color: var(--color-text-faint);
+}
+
+/* ---- INPUT WRAPPER ---- */
+.mc-field__input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.mc-field__icon {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-dim);
+  pointer-events: none;
+  transition: var(--transition-colors);
+}
+
+.mc-field__icon--left {
+  left: 1rem;
+}
+
+.mc-field__icon--right {
+  right: 1rem;
+}
+
+.mc-field__input {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  background: rgba(10, 21, 38, 0.5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: var(--text-base);
+  font-family: var(--font-ui);
+  line-height: var(--leading-normal);
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.mc-field__input::placeholder {
+  color: var(--color-text-faint);
+}
+
+.mc-field__input:hover:not(:disabled):not(.mc-field__input--error) {
+  border-color: var(--color-line-strong);
+}
+
+.mc-field__input:focus {
+  border-color: var(--color-blue-glow);
+  background: rgba(10, 21, 38, 0.8);
+  box-shadow: 0 0 0 3px rgba(74, 123, 200, 0.1);
+}
+
+.mc-field__input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mc-field__input--error {
+  border-color: var(--color-error);
+}
+
+.mc-field__input--error:focus {
+  box-shadow: 0 0 0 3px var(--color-error-soft);
+}
+
+.mc-field__input--error:hover:not(:disabled) {
+  border-color: var(--color-error-strong);
+}
+
+/* Left icon padding */
+.mc-field__icon--left + .mc-field__input {
+  padding-left: 3rem;
+}
+
+/* Right icon padding */
+.mc-field__input + .mc-field__icon--right {
+  padding-right: 3rem;
+}
+
+/* ---- TEXTAREA ---- */
+.mc-field__textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 0.875rem 1rem;
+  background: rgba(10, 21, 38, 0.5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: var(--text-base);
+  font-family: var(--font-ui);
+  line-height: var(--leading-relaxed);
+  resize: vertical;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.mc-field__textarea::placeholder {
+  color: var(--color-text-faint);
+}
+
+.mc-field__textarea:hover:not(:disabled):not(.mc-field__textarea--error) {
+  border-color: var(--color-line-strong);
+}
+
+.mc-field__textarea:focus {
+  border-color: var(--color-blue-glow);
+  background: rgba(10, 21, 38, 0.8);
+  box-shadow: 0 0 0 3px rgba(74, 123, 200, 0.1);
+}
+
+.mc-field__textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mc-field__textarea--error {
+  border-color: var(--color-error);
+}
+
+.mc-field__textarea--error:focus {
+  box-shadow: 0 0 0 3px var(--color-error-soft);
+}
+
+/* ---- SELECT ---- */
+.mc-field__select-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.mc-field__select {
+  width: 100%;
+  padding: 0.875rem 3rem 0.875rem 1rem;
+  background: rgba(10, 21, 38, 0.5);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: var(--text-base);
+  font-family: var(--font-ui);
+  line-height: var(--leading-normal);
+  appearance: none;
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+}
+
+.mc-field__select option {
+  background: var(--color-bg-soft);
+  color: var(--color-text);
+}
+
+.mc-field__select:hover:not(:disabled):not(.mc-field__select--error) {
+  border-color: var(--color-line-strong);
+}
+
+.mc-field__select:focus {
+  border-color: var(--color-blue-glow);
+  background: rgba(10, 21, 38, 0.8);
+  box-shadow: 0 0 0 3px rgba(74, 123, 200, 0.1);
+}
+
+.mc-field__select:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mc-field__select--error {
+  border-color: var(--color-error);
+}
+
+.mc-field__select--error:focus {
+  box-shadow: 0 0 0 3px var(--color-error-soft);
+}
+
+.mc-field__select-icon {
+  position: absolute;
+  right: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: var(--color-text-dim);
+}
+
+/* ---- ERROR / HINT TEXT ---- */
+.mc-field__error {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: var(--text-xs);
+  color: var(--color-error);
+  font-weight: var(--font-weight-medium);
+}
+
+.mc-field__error::before {
+  content: '';
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  background: var(--color-error);
+  flex-shrink: 0;
+}
+
+.mc-field__hint-text {
+  font-size: var(--text-xs);
+  color: var(--color-text-dim);
+}

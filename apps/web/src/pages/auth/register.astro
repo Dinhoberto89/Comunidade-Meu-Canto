@@ -1,0 +1,266 @@
+---
+/* ============================================================
+   REGISTER PAGE
+   ============================================================ */
+
+import Layout from '../../layouts/Layout.astro';
+import '../../styles/global.css';
+---
+
+<Layout title="Solicitar acesso · Comunidade Meu Canto" description="Cadastre-se na Comunidade Meu Canto">
+
+  <div class="min-h-screen grid grid-cols-[1.2fr_1fr] relative z-10" style="background:
+    radial-gradient(ellipse 60% 50% at 15% 10%, rgba(74,123,200,0.16), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 85% 90%, rgba(217,185,110,0.07), transparent 55%),
+    radial-gradient(ellipse 40% 35% at 90% 20%, rgba(122,168,232,0.08), transparent 60%);
+  ">
+    <!-- Hero Side -->
+    <div class="auth-hero p-8 md:p-14 xl:p-20 flex flex-col justify-between relative overflow-hidden animate-fade-in">
+      <div class="absolute top-[30%] left-[-15%] w-[70%] h-[60%] pointer-events-none" style="
+        background: radial-gradient(ellipse, rgba(74,123,200,0.16), transparent 65%);
+        filter: blur(32px);
+      "></div>
+
+      <div class="relative z-10 my-auto max-w-[520px]">
+        <div class="inline-flex items-center gap-3 mb-6 animate-slide-up">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#4A7BC8] to-[#3D5A85] grid place-items-center text-white shadow-[0_4px_18px_-6px_rgba(74,123,200,0.6)]">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4Z"/>
+              <path d="M19 11a7 7 0 0 1-14 0"/>
+              <path d="M12 18v3"/>
+              <path d="M8 21h8"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-bold text-white text-base">Comunidade Meu Canto</span>
+            <div class="text-xs font-medium text-[#7B8CA8] tracking-wide mt-0.5">Estúdio Vocal</div>
+          </div>
+        </div>
+
+        <span class="block text-[#D9B96E] font-medium tracking-wider text-sm mb-6 animate-slide-up" style="animation-delay: 0.1s;">Novo cadastro</span>
+
+        <h1 class="font-display font-extrabold tracking-tighter text-5xl md:text-6xl lg:text-7xl leading-[1.02] text-white mb-7 animate-slide-up" style="animation-delay: 0.2s;">
+          Um novo<br>
+          começo para <span class="bg-gradient-to-r from-[#A9C9F5] to-[#D9B96E] bg-clip-text text-transparent">sua voz</span>.
+        </h1>
+
+        <p class="text-lg leading-[1.7] text-[#B8C4D8] max-w-[420px] animate-slide-up" style="animation-delay: 0.3s;">
+          Envie seu cadastro e em breve você receberá uma confirmação para começar seus estudos.
+        </p>
+      </div>
+    </div>
+
+    <!-- Form Side -->
+    <div class="auth-form-wrap flex items-center justify-center p-8 md:p-14 relative animate-fade-in">
+      <div class="absolute left-0 top-[15%] bottom-[15%] w-px hidden lg:block" style="
+        background: linear-gradient(180deg, transparent, rgba(125,168,232,0.18) 30%, rgba(125,168,232,0.18) 70%, transparent);
+      "></div>
+
+      <div class="relative z-10 w-full max-w-[380px] animate-slide-up">
+        <span class="block text-[#7B8CA8] font-medium text-sm mb-4">Solicitar acesso</span>
+        <h2 class="font-display font-bold text-3xl text-white mb-3">Crie sua conta</h2>
+        <p class="text-sm text-[#7B8CA8] mb-10">Preencha seus dados para começar.</p>
+
+        <form id="register-form" class="space-y-6" novalidate>
+          <div class="space-y-2">
+            <label for="name" class="block text-xs font-medium text-[#7B8CA8] mb-2">Nome completo</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="Seu nome"
+              required
+              autocomplete="name"
+              class="w-full py-3.5 bg-transparent border-none border-b border-[#7DA8E8]/10 text-white text-base placeholder-[#4F5F7A] outline-none transition-colors duration-300 focus:border-[#D9B96E]"
+            />
+          </div>
+
+          <div class="space-y-2">
+            <label for="email" class="block text-xs font-medium text-[#7B8CA8] mb-2">E-mail</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="seu@email.com"
+              required
+              autocomplete="email"
+              class="w-full py-3.5 bg-transparent border-none border-b border-[#7DA8E8]/10 text-white text-base placeholder-[#4F5F7A] outline-none transition-colors duration-300 focus:border-[#D9B96E]"
+            />
+          </div>
+
+          <div class="space-y-2">
+            <label for="password" class="block text-xs font-medium text-[#7B8CA8] mb-2">Senha</label>
+            <div class="relative">
+              <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Mínimo 8 caracteres"
+                required
+                minlength="8"
+                autocomplete="new-password"
+                class="w-full py-3.5 bg-transparent border-none border-b border-[#7DA8E8]/10 text-white text-base placeholder-[#4F5F7A] outline-none transition-colors duration-300 focus:border-[#D9B96E] pr-12"
+              />
+              <button
+                type="button"
+                id="toggle-password"
+                class="absolute right-0 top-1/2 -translate-y-1/2 text-[#7B8CA8] hover:text-white transition-colors"
+                aria-label="Mostrar/ocultar senha"
+              >
+                <svg id="password-eye-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                <svg id="password-eye-closed" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                  <line x1="1" y1="1" x2="23" y2="23"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label for="confirmPassword" class="block text-xs font-medium text-[#7B8CA8] mb-2">Confirmar senha</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              placeholder="Repita a senha"
+              required
+              autocomplete="new-password"
+              class="w-full py-3.5 bg-transparent border-none border-b border-[#7DA8E8]/10 text-white text-base placeholder-[#4F5F7A] outline-none transition-colors duration-300 focus:border-[#D9B96E]"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full px-6 py-3.5 bg-[#D9B96E] text-[#061020] font-semibold rounded-full text-base transition-all duration-300 hover:bg-[#E8CD92] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(217,185,110,0.6)] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:transform-none disabled:hover:shadow-none"
+            id="submit-btn"
+          >
+            Solicitar acesso
+          </button>
+        </form>
+
+        <p class="text-center text-sm text-[#7B8CA8] mt-7">
+          Já tem conta?
+          <a href="/auth/login" class="text-[#7DA8E8] font-medium hover:opacity-75 transition-opacity ml-1">Entrar</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+</Layout>
+
+<script is:inline>
+  // Toggle password visibility
+  const toggleBtn = document.getElementById('toggle-password');
+  const passwordInput = document.getElementById('password');
+  const eyeOpen = document.getElementById('password-eye-open');
+  const eyeClosed = document.getElementById('password-eye-closed');
+
+  toggleBtn?.addEventListener('click', () => {
+    const isPassword = passwordInput?.type === 'password';
+    passwordInput!.type = isPassword ? 'text' : 'password';
+    eyeOpen?.classList.toggle('hidden', isPassword);
+    eyeClosed?.classList.toggle('hidden', !isPassword);
+  });
+
+  // Form validation & submit
+  const form = document.getElementById('register-form');
+  const submitBtn = document.getElementById('submit-btn');
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const name = (document.getElementById('name') as HTMLInputElement).value.trim();
+    const email = (document.getElementById('email') as HTMLInputElement).value.trim();
+    const password = (document.getElementById('password') as HTMLInputElement).value;
+    const confirmPassword = (document.getElementById('confirmPassword') as HTMLInputElement).value;
+
+    if (!name || !email || !password || !confirmPassword) {
+      alert('Preencha todos os campos.');
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      alert('As senhas não coincidem.');
+      return;
+    }
+
+    if (password.length < 8) {
+      alert('A senha deve ter no mínimo 8 caracteres.');
+      return;
+    }
+
+    submitBtn!.disabled = true;
+    submitBtn!.textContent = 'Enviando...';
+
+    try {
+      // TODO: Integrate with Supabase Auth
+      // const { data, error } = await supabase.auth.signUp({ email, password, options: { data: { name } } });
+      // if (error) throw error;
+
+      console.log('Register attempt:', { name, email });
+      alert('Cadastro enviado! Aguarde a liberação do seu professor.');
+      window.location.href = '/auth/login';
+    } catch (error) {
+      console.error('Register error:', error);
+      alert('Erro ao cadastrar. Tente novamente.');
+    } finally {
+      submitBtn!.disabled = false;
+      submitBtn!.textContent = 'Solicitar acesso';
+    }
+  });
+</script>
+
+<style is:global>
+  .auth-hero::before {
+    content: '';
+    position: absolute;
+    top: 30%;
+    left: -15%;
+    width: 70%;
+    height: 60%;
+    background: radial-gradient(ellipse, rgba(74,123,200,0.16), transparent 65%);
+    pointer-events: none;
+    filter: blur(32px);
+  }
+
+  .auth-form-wrap::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 15%;
+    bottom: 15%;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(125,168,232,0.18) 30%, rgba(125,168,232,0.18) 70%, transparent);
+  }
+
+  @media (max-width: 1000px) {
+    .auth-hero::before,
+    .auth-form-wrap::before {
+      display: none;
+    }
+  }
+
+  /* Animation classes */
+  .animate-slide-up {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .animate-slide-up.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .animate-fade-in {
+    opacity: 0;
+    transition: opacity 0.5s ease-out;
+  }
+
+  .animate-fade-in.animate-in {
+    opacity: 1;
+  }
+</style>

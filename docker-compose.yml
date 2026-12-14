@@ -1,0 +1,216 @@
+# ============================================================
+# DOCKER COMPOSE - LOCAL DEVELOPMENT
+# Inclui Supabase local + Astro dev server
+# ============================================================
+
+version: '3.8'
+
+services:
+  # ---- SUPABASE LOCAL STACK ----
+  supabase-db:
+    image: supabase/postgres:15.1.0.117
+    container_name: meucanto-db
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "54322:5432"
+    volumes:
+      - supabase-db-data:/var/lib/postgresql/data
+      - ./apps/web/supabase:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  supabase-auth:
+    image: supabase/gotrue:v2.151.0
+    container_name: meucanto-auth
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: 9999
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://postgres:postgres@supabase-db:5432/postgres?search_path=auth
+      GOTRUE_SITE_URL: http://localhost:4321
+      GOTRUE_URI_ALLOW_LIST: http://localhost:4321,http://localhost:3000
+      GOTRUE_JWT_SECRET: super-secret-jwt-token-with-at-least-32-characters-long
+      GOTRUE_JWT_EXP: 3600
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
+      GOTRUE_MAILER_AUTOCONFIRM: "true"
+      GOTRUE_SMTP_HOST: supabase-email
+      GOTRUE_SMTP_PORT: "2525"
+      GOTRUE_SMTP_USER: ""
+      GOTRUE_SMTP_PASS: ""
+      GOTRUE_SMTP_SENDER_NAME: "Comunidade Meu Canto"
+    ports:
+      - "9999:9999"
+    depends_on:
+      supabase-db:
+        condition: service_healthy
+
+  supabase-rest:
+    image: postgrest/postgrest:v12.0.0
+    container_name: meucanto-rest
+    environment:
+      PGRST_DB_URI: postgres://postgres:postgres@supabase-db:5432/postgres
+      PGRST_DB_SCHEMA: public
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: super-secret-jwt-token-with-at-least-32-characters-long
+    ports:
+      - "54321:3000"
+    depends_on:
+      supabase-db:
+        condition: service_healthy
+
+  supabase-realtime:
+    image: supabase/realtime:v2.30.0
+    container_name: meucanto-realtime
+    environment:
+      PORT: 4000
+      DB_HOST: supabase-db
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: postgres
+      DB_ENC_KEY: "your-encryption-key-here-must-be-32-chars"
+      API_JWT_SECRET: super-secret-jwt-token-with-at-least-32-characters-long
+      SECRET_KEY_BASE: "your-secret-key-base-here-must-be-64-chars"
+      ERL_AFLAGS: "-proto_dist inet_tcp"
+    ports:
+      - "4000:4000"
+    depends_on:
+      supabase-db:
+        condition: service_healthy
+
+  supabase-storage:
+    image: supabase/storage-api:v1.10.0
+    container_name: meucanto-storage
+    environment:
+      ANON_KEY: "your-anon-key"
+      SERVICE_KEY: "your-service-key"
+      POSTGREST_URL: http://supabase-rest:3000
+      PGRST_JWT_SECRET: super-secret-jwt-token-with-at-least-32-characters-long
+      DATABASE_URL: postgres://postgres:postgres@supabase-db:5432/postgres
+      FILE_SIZE_LIMIT: 52428800
+      STORAGE_BACKEND: file
+      FILE_STORAGE_PATH: /var/lib/storage
+      TENANT_ID: "meucanto"
+      REGION: "local"
+    ports:
+      - "5000:5000"
+    volumes:
+      - supabase-storage-data:/var/lib/storage
+    depends_on:
+      supabase-db:
+        condition: service_healthy
+      supabase-rest:
+        condition: service_started
+
+  supabase-imgproxy:
+    image: darthsim/imgproxy:v3.7.0
+    container_name: meucanto-imgproxy
+    environment:
+      IMGPROXY_BIND: ":5001"
+      IMGPROXY_LOCAL_FILESYSTEM_ROOT: /var/lib/storage
+      IMGPROXY_USE_ETAG: "true"
+      IMGPROXY_ENABLE_WEBP_DETECTION: "true"
+    ports:
+      - "5001:5001"
+    volumes:
+      - supabase-storage-data:/var/lib/storage
+    depends_on:
+      supabase-storage:
+        condition: service_started
+
+  supabase-meta:
+    image: supabase/meta:v0.63.0
+    container_name: meucanto-meta
+    environment:
+      PG_META_PORT: 8080
+      PG_META_DB_HOST: supabase-db
+      PG_META_DB_PORT: 5432
+      PG_META_DB_NAME: postgres
+      PG_META_DB_USER: postgres
+      PG_META_DB_PASSWORD: postgres
+    ports:
+      - "8080:8080"
+    depends_on:
+      supabase-db:
+        condition: service_healthy
+
+  supabase-studio:
+    image: supabase/studio:20240624-3f3b3e5
+    container_name: meucanto-studio
+    environment:
+      STUDIO_PG_META_URL: http://supabase-meta:8080
+      SUPABASE_URL: http://supabase-rest:3000
+      SUPABASE_ANON_KEY: "your-anon-key"
+      SUPABASE_SERVICE_KEY: "your-service-key"
+      LOGFLARE_API_KEY: "your-logflare-key"
+      LOGFLARE_URL: "https://logflare.supabase.io"
+      NEXT_PUBLIC_ENABLE_LOGS: "true"
+    ports:
+      - "54323:3000"
+    depends_on:
+      supabase-meta:
+        condition: service_started
+
+  supabase-email:
+    image: docker.io/supabase/edge-runtime:v1.54.0
+    container_name: meucanto-email
+    command: ["deno", "run", "--allow-net", "--allow-env", "--allow-read", "https://deno.land/x/supabase_email@v1.0.0/mod.ts"]
+    environment:
+      PORT: 2525
+      SMTP_HOST: "localhost"
+      SMTP_PORT: "2525"
+    ports:
+      - "2525:2525"
+
+  # ---- ASTRO DEV SERVER ----
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile.dev
+    container_name: meucanto-web
+    environment:
+      - PUBLIC_SUPABASE_URL=http://localhost:54321
+      - PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+      - SUPABASE_SERVICE_ROLE_KEY=your-service-key
+      - STRIPE_SECRET_KEY=${STRIPE_SECRET_KEY}
+      - STRIPE_PUBLISHABLE_KEY=${STRIPE_PUBLISHABLE_KEY}
+      - STRIPE_WEBHOOK_SECRET=${STRIPE_WEBHOOK_SECRET}
+      - STRIPE_PRICE_ID_MONTHLY=${STRIPE_PRICE_ID_MONTHLY}
+      - CLOUDFLARE_STREAM_ACCOUNT_ID=${CLOUDFLARE_STREAM_ACCOUNT_ID}
+      - CLOUDFLARE_STREAM_API_TOKEN=${CLOUDFLARE_STREAM_API_TOKEN}
+      - PUBLIC_APP_URL=http://localhost:4321
+    ports:
+      - "4321:4321"
+    volumes:
+      - ./apps/web:/app
+      - /app/node_modules
+      - /app/.astro
+    depends_on:
+      supabase-db:
+        condition: service_healthy
+      supabase-auth:
+        condition: service_started
+    command: pnpm dev --host 0.0.0.0
+
+  # ---- STORYBOOK ----
+  storybook:
+    build:
+      context: ./packages/ui
+      dockerfile: Dockerfile.dev
+    container_name: meucanto-storybook
+    ports:
+      - "6006:6006"
+    volumes:
+      - ./packages/ui:/app
+      - /app/node_modules
+    command: pnpm storybook --host 0.0.0.0 --port 6006
+
+volumes:
+  supabase-db-data:
+  supabase-storage-data:

@@ -1,0 +1,66 @@
+# ============================================================
+-- SUPABASE CONFIG
+# ============================================================
+
+[project]
+id = "your-project-ref"
+name = "meucanto"
+
+[api]
+enabled = true
+port = 54321
+
+[db]
+port = 54322
+shadow_port = 54323
+major_version = 16
+
+[studio]
+enabled = true
+port = 54323
+
+[inbucket]
+enabled = true
+port = 54324
+smtp_port = 54325
+pop_port = 54326
+
+[auth]
+enabled = true
+site_url = "http://localhost:4321"
+additional_redirect_urls = [
+  "http://localhost:4321/auth/callback",
+  "https://meucanto.com.br/auth/callback"
+]
+jwt_expiry = 3600
+refresh_token_rotation_enabled = true
+reuse_interval = 10
+max_frequency = "10s"
+
+[auth.email]
+enabled = true
+double_confirm_changes = true
+confirm_template = "templates/auth/confirm.html"
+recovery_template = "templates/auth/recovery.html"
+invite_template = "templates/auth/invite.html"
+magic_link_template = "templates/auth/magic_link.html"
+email_change_template = "templates/auth/email_change.html"
+
+[auth.sms]
+enabled = false
+
+[auth.external]
+enabled = false
+
+[storage]
+enabled = true
+port = 54327
+file_size_limit = "50MiB"
+
+[functions]
+enabled = true
+port = 54328
+
+[edge_runtime]
+enabled = true
+port = 54329

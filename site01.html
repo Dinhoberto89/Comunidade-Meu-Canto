@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Comunidade Meu Canto · Plataforma de Estudo Vocal</title>
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  /* ========== TOKENS ========== */
+  :root{
+    --bg:#0A1526; --bg-deep:#061020; --bg-soft:#0F1F38; --bg-elevated:#142A47;
+    --blue-glow:#4A7BC8; --blue-bright:#7DA8E8; --blue-soft:#3D5A85;
+    --gold:#D9B96E; --gold-soft:#E8CD92;
+    --text:#EEF2F8; --text-soft:#B8C4D8; --text-dim:#7B8CA8; --text-faint:#4F5F7A;
+    --line:rgba(125,168,232,0.10); --line-soft:rgba(125,168,232,0.06);
+    --radius-sm:10px; --radius:14px; --radius-lg:20px;
+    --ease:cubic-bezier(.4,0,.2,1); --ease-out:cubic-bezier(.22,1,.36,1); --dur:.4s;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);font-weight:400;-webkit-font-smoothing:antialiased;letter-spacing:-.005em;overflow-x:hidden;min-height:100vh;position:relative}
+  body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 60% 50% at 15% 10%,rgba(74,123,200,0.16),transparent 60%),radial-gradient(ellipse 50% 45% at 85% 90%,rgba(217,185,110,0.07),transparent 55%),radial-gradient(ellipse 40% 35% at 90% 20%,rgba(122,168,232,0.08),transparent 60%)}
+  ::selection{background:var(--gold);color:var(--bg-deep)}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  input,select,textarea{font-family:inherit}
+  a{color:inherit;text-decoration:none}
+  .hidden{display:none !important}
+  h1,h2,h3,h4{font-family:'Manrope',sans-serif;font-weight:700;letter-spacing:-.028em;line-height:1.08;color:var(--text)}
+  .eyebrow{font-size:12.5px;font-weight:500;color:var(--gold);letter-spacing:.01em}
+  .lead{font-size:15.5px;line-height:1.7;color:var(--text-soft);font-weight:400}
+  .icn{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+
+  /* ========== BOTÕES ========== */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 26px;font-size:14px;font-weight:600;border-radius:999px;transition:all var(--dur) var(--ease);letter-spacing:-.005em}
+  .btn-gold{background:var(--gold);color:var(--bg-deep)}
+  .btn-gold:hover{background:var(--gold-soft);transform:translateY(-1px);box-shadow:0 12px 28px -12px rgba(217,185,110,0.6)}
+  .btn-blue{background:var(--blue-glow);color:#fff}
+  .btn-blue:hover{background:var(--blue-bright);transform:translateY(-1px)}
+  .btn-ghost{color:var(--text-soft);padding:12px 20px}
+  .btn-ghost:hover{color:var(--text)}
+  .btn-outline{border:1px solid var(--line);color:var(--text-soft);padding:12px 22px}
+  .btn-outline:hover{border-color:var(--blue-glow);color:var(--text)}
+  .btn-danger{background:rgba(200,80,80,0.12);color:#E89090;border:1px solid rgba(200,80,80,0.25)}
+  .btn-danger:hover{background:rgba(200,80,80,0.2);border-color:rgba(200,80,80,0.4)}
+  .btn-sm{padding:10px 18px;font-size:12.5px}
+  .btn-block{width:100%}
+
+  /* ========== LOGO ========== */
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand-mark{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--blue-glow),var(--blue-soft));display:grid;place-items:center;color:#fff;box-shadow:0 4px 18px -6px rgba(74,123,200,0.6),inset 0 1px 0 rgba(255,255,255,0.2);transition:transform var(--dur) var(--ease)}
+  .brand:hover .brand-mark{transform:rotate(-5deg) scale(1.03)}
+  .brand-mark .icn{width:18px;height:18px;stroke-width:1.8}
+  .brand-text{font-family:'Manrope',sans-serif;font-weight:700;font-size:15px;color:var(--text);letter-spacing:-.02em;line-height:1.15}
+  .brand-text small{display:block;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;color:var(--text-dim);letter-spacing:.01em;margin-top:1px}
+
+  /* ========== AUTH ========== */
+  .auth{min-height:100vh;display:grid;grid-template-columns:1.2fr 1fr;position:relative;z-index:1}
+  .auth-hero{padding:52px 64px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+  .auth-hero::before{content:'';position:absolute;top:30%;left:-15%;width:70%;height:60%;background:radial-gradient(ellipse,rgba(74,123,200,0.16),transparent 65%);pointer-events:none;filter:blur(20px)}
+  .auth-hero-content{position:relative;z-index:1;margin:auto 0;max-width:520px}
+  .auth-hero .eyebrow{display:block;margin-bottom:22px}
+  .auth-hero h1{font-size:64px;line-height:1.02;margin-bottom:26px;font-weight:800;letter-spacing:-.035em}
+  .auth-hero h1 em{font-style:normal;background:linear-gradient(135deg,#A9C9F5 0%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .auth-hero p.lead{max-width:420px}
+  .auth-form-wrap{display:grid;place-items:center;padding:52px;position:relative}
+  .auth-form-wrap::before{content:'';position:absolute;left:0;top:15%;bottom:15%;width:1px;background:linear-gradient(180deg,transparent,rgba(125,168,232,0.18) 30%,rgba(125,168,232,0.18) 70%,transparent)}
+  .auth-card{width:100%;max-width:380px;animation:fadeUp .7s var(--ease-out) both}
+  .auth-card .eyebrow{margin-bottom:14px;display:block;color:var(--text-dim);font-weight:500}
+  .auth-card h2{font-size:32px;margin-bottom:10px}
+  .auth-card .lead{margin-bottom:38px;font-size:14px;color:var(--text-dim)}
+  .field{margin-bottom:22px;position:relative}
+  .field label{display:block;font-size:12.5px;font-weight:500;color:var(--text-dim);margin-bottom:8px}
+  .field input, .field select, .field textarea{width:100%;padding:14px 0;background:transparent;border:none;border-bottom:1px solid var(--line);color:var(--text);font-size:15px;outline:none;transition:border-color .3s var(--ease)}
+  .field input::placeholder, .field textarea::placeholder{color:var(--text-faint)}
+  .field input:focus, .field select:focus, .field textarea:focus{border-bottom-color:var(--gold)}
+  .field textarea{resize:vertical;min-height:80px}
+  .field select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%237B8CA8' stroke-width='1.5' stroke-linecap='round' d='M1 2l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center;padding-right:24px}
+  .field select option{background:var(--bg-soft);color:var(--text)}
+  .auth-card .btn-gold{margin-top:8px}
+  .auth-switch{text-align:center;margin-top:28px;font-size:13px;color:var(--text-dim)}
+  .auth-switch a{color:var(--blue-bright);font-weight:500;transition:opacity .3s}
+  .auth-switch a:hover{opacity:.75}
+  .demo-link{text-align:center;margin-top:16px;font-size:11.5px;color:var(--text-faint)}
+  .demo-link a{color:var(--gold);font-weight:500}
+
+  /* ========== APP SHELL ========== */
+  .app{display:grid;grid-template-columns:240px 1fr;min-height:100vh;position:relative;z-index:1}
+  .sidebar{padding:32px 16px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;border-right:1px solid var(--line-soft)}
+  .sidebar .brand{margin-bottom:44px;padding:0 12px}
+  .nav{display:flex;flex-direction:column;gap:2px;flex:1}
+  .nav-item{display:flex;align-items:center;gap:12px;padding:11px 14px;font-size:13.5px;font-weight:500;color:var(--text-dim);border-radius:10px;cursor:pointer;transition:all .25s var(--ease)}
+  .nav-item:hover{color:var(--text);background:rgba(255,255,255,0.02)}
+  .nav-item.active{color:var(--text);background:rgba(74,123,200,0.12)}
+  .nav-item.active .icn{color:var(--blue-bright)}
+  .nav-item .icn{width:17px;height:17px;stroke-width:1.6}
+  .nav-item .badge-count{margin-left:auto;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;background:rgba(217,185,110,0.15);color:var(--gold)}
+  .sidebar-foot{border-top:1px solid var(--line-soft);padding-top:16px;margin-top:16px}
+  .main{padding:52px 64px;overflow-y:auto;max-width:1360px}
+  .topbar{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:44px;animation:fadeUp .5s var(--ease-out) both}
+  .topbar .eyebrow{margin-bottom:12px;display:block}
+  .topbar h1{font-size:38px;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
+  .topbar .sub{color:var(--text-dim);font-size:14px}
+  .topbar-actions{display:flex;gap:10px;align-items:center}
+  .avatar{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--blue-glow),var(--blue-soft));color:#fff;display:grid;place-items:center;font-family:'Manrope',sans-serif;font-size:14px;font-weight:700;box-shadow:0 6px 20px -8px rgba(74,123,200,0.5),inset 0 1px 0 rgba(255,255,255,0.2);transition:transform var(--dur) var(--ease);cursor:pointer}
+  .avatar:hover{transform:rotate(-5deg) scale(1.03)}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:56px;padding:24px 0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);animation:fadeUp .6s var(--ease-out) both .1s}
+  .stat{padding:0 32px;position:relative}
+  .stat:first-child{padding-left:0}
+  .stat:last-child{padding-right:0}
+  .stat + .stat::before{content:'';position:absolute;left:0;top:10%;bottom:10%;width:1px;background:var(--line-soft)}
+  .stat .lbl{font-size:12.5px;font-weight:500;color:var(--text-dim);margin-bottom:10px}
+  .stat .val{font-family:'Manrope',sans-serif;font-size:40px;font-weight:800;color:var(--text);line-height:1;letter-spacing:-.035em}
+  .stat .val small{font-family:'Inter',sans-serif;font-size:13px;color:var(--text-dim);margin-left:6px;font-weight:500;letter-spacing:0}
+  .stat:nth-child(1) .val{color:var(--blue-bright)}
+  .stat:nth-child(3) .val{color:var(--gold)}
+
+  .section-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:24px;gap:16px;flex-wrap:wrap}
+  .section-head h2{font-size:22px;font-weight:700;letter-spacing:-.025em}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+  .ex-card{padding:28px 26px;cursor:pointer;position:relative;border-radius:var(--radius-lg);border:1px solid transparent;transition:all var(--dur) var(--ease);animation:fadeUp .55s var(--ease-out) both;background:linear-gradient(160deg,rgba(20,42,71,0.4) 0%,rgba(15,31,56,0.2) 100%)}
+  .ex-card:hover{border-color:rgba(125,168,232,0.18);background:linear-gradient(160deg,rgba(20,42,71,0.7) 0%,rgba(15,31,56,0.4) 100%);transform:translateY(-2px);box-shadow:0 20px 40px -20px rgba(0,0,0,0.5)}
+  .ex-card .num{position:absolute;top:24px;right:26px;font-family:'Manrope',sans-serif;font-size:12px;font-weight:600;color:var(--text-faint)}
+  .ex-card .icon-wrap{width:46px;height:46px;border-radius:13px;background:rgba(74,123,200,0.12);display:grid;place-items:center;color:var(--blue-bright);margin-bottom:18px;transition:all var(--dur) var(--ease)}
+  .ex-card:hover .icon-wrap{background:rgba(74,123,200,0.22);transform:scale(1.05) rotate(-4deg)}
+  .ex-card .icon-wrap .icn{width:21px;height:21px;stroke-width:1.6}
+  .ex-card h3{font-size:18px;font-weight:700;margin-bottom:8px;line-height:1.3;letter-spacing:-.02em}
+  .ex-card p{font-size:13.5px;color:var(--text-dim);line-height:1.6;margin-bottom:22px;min-height:42px}
+  .ex-card .meta{display:flex;gap:18px;padding-top:18px;border-top:1px solid var(--line-soft);font-size:12px;color:var(--text-dim);font-weight:500;flex-wrap:wrap}
+  .ex-card .meta span{display:flex;align-items:center;gap:6px}
+  .ex-card .meta .icn{width:13px;height:13px;color:var(--text-faint);stroke-width:1.8}
+  .ex-card .card-actions{display:flex;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--line-soft)}
+  .ex-card .card-actions .btn{padding:8px 14px;font-size:12px;border-radius:8px}
+
+  /* Exercise page */
+  .back-link{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;color:var(--text-dim);margin-bottom:30px;cursor:pointer;padding:6px 0;transition:all .3s var(--ease)}
+  .back-link:hover{color:var(--gold)}
+  .back-link:hover .icn{transform:translateX(-3px)}
+  .back-link .icn{width:15px;height:15px;transition:transform .3s var(--ease)}
+  .ex-header{display:flex;justify-content:space-between;align-items:flex-start;gap:32px;margin-bottom:44px;animation:fadeUp .55s var(--ease-out) both}
+  .ex-header h1{font-size:46px;line-height:1.02;margin-bottom:18px;font-weight:800;letter-spacing:-.035em}
+  .tags{display:flex;gap:8px;flex-wrap:wrap}
+  .tag{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;font-size:12px;font-weight:500;border-radius:999px;background:rgba(74,123,200,0.1);color:var(--blue-bright);border:1px solid rgba(74,123,200,0.18)}
+  .tag.gold{background:rgba(217,185,110,0.1);color:var(--gold);border-color:rgba(217,185,110,0.22)}
+  .tag.gold::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--gold)}
+  .tag.plain{background:transparent;border-color:var(--line);color:var(--text-dim)}
+
+  /* VIDEO PROTEGIDO */
+  .video-frame{position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at 30% 30%,rgba(74,123,200,0.2),transparent 60%),linear-gradient(160deg,var(--bg-deep),var(--bg-soft));border-radius:var(--radius-lg);overflow:hidden;margin-bottom:16px;border:1px solid var(--line-soft);animation:fadeUp .6s var(--ease-out) both .08s}
+  .video-frame iframe, .video-frame video{position:absolute;inset:0;width:100%;height:100%;border:none}
+  .video-frame .vbadge{position:absolute;top:20px;left:20px;font-size:11.5px;font-weight:500;padding:7px 13px;border-radius:999px;background:rgba(10,21,38,0.6);color:var(--text-soft);backdrop-filter:blur(10px);border:1px solid var(--line-soft);display:flex;align-items:center;gap:7px;z-index:2;pointer-events:none}
+  .video-frame .vbadge .icn{width:13px;height:13px;color:var(--gold)}
+  .video-frame .video-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--text-faint);font-size:13px;text-align:center;padding:20px}
+  /* Camada de proteção sobre o iframe do YouTube (impede cliques diretos) */
+  .video-protect-overlay{position:absolute;inset:0;z-index:3;cursor:default}
+
+  .audio-panel{padding:32px 34px;margin-bottom:16px;border-radius:var(--radius-lg);background:linear-gradient(160deg,rgba(20,42,71,0.5) 0%,rgba(15,31,56,0.3) 100%);border:1px solid var(--line-soft);animation:fadeUp .6s var(--ease-out) both .15s}
+  .audio-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+  .audio-head .eyebrow{font-size:12px;font-weight:500;color:var(--text-dim);display:flex;align-items:center;gap:8px}
+  .audio-head .eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px rgba(217,185,110,0.18)}
+  .audio-head .time{font-size:12.5px;color:var(--text-dim);font-weight:500;font-variant-numeric:tabular-nums}
+  .audio-controls{display:flex;align-items:center;gap:20px;margin-bottom:30px}
+  .a-play{width:54px;height:54px;border-radius:50%;background:var(--gold);color:var(--bg-deep);display:grid;place-items:center;flex-shrink:0;transition:all .3s var(--ease);box-shadow:0 8px 20px -8px rgba(217,185,110,0.5)}
+  .a-play:hover{transform:scale(1.06);box-shadow:0 10px 26px -8px rgba(217,185,110,0.7)}
+  .a-play .icn{width:20px;height:20px;fill:currentColor;stroke:none;margin-left:2px}
+  .wave{flex:1;height:44px;display:flex;align-items:center;gap:2.5px;overflow:hidden}
+  .wave span{display:block;width:2.5px;background:rgba(125,168,232,0.15);border-radius:2px;transition:background .3s}
+  .wave span.played{background:var(--blue-bright)}
+  .audio-empty{padding:20px;text-align:center;color:var(--text-faint);font-size:13px;border:1px dashed var(--line);border-radius:var(--radius)}
+  .speed-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .speed-row label{font-size:12.5px;font-weight:500;color:var(--text-dim)}
+  .speed-btns{display:flex;gap:4px;flex-wrap:wrap}
+  .spd{padding:8px 14px;font-size:12.5px;font-weight:500;color:var(--text-dim);border-radius:8px;transition:all .2s var(--ease);border:1px solid transparent}
+  .spd:hover{color:var(--text);background:rgba(125,168,232,0.08)}
+  .spd.active{background:rgba(217,185,110,0.15);color:var(--gold);border-color:rgba(217,185,110,0.3)}
+
+  .info-card{padding:32px 34px;margin-bottom:16px;border-radius:var(--radius-lg);background:linear-gradient(160deg,rgba(20,42,71,0.5) 0%,rgba(15,31,56,0.3) 100%);border:1px solid var(--line-soft);animation:fadeUp .6s var(--ease-out) both .22s}
+  .info-card h3{font-size:17px;font-weight:700;margin-bottom:18px;display:flex;align-items:center;gap:10px;letter-spacing:-.02em}
+  .info-card h3 .h3-icon{width:30px;height:30px;border-radius:9px;background:rgba(217,185,110,0.12);color:var(--gold);display:grid;place-items:center}
+  .info-card h3 .h3-icon .icn{width:15px;height:15px;stroke-width:1.8}
+  .info-card p{font-size:14px;line-height:1.75;color:var(--text-soft);margin-bottom:12px;white-space:pre-line}
+  .info-card p strong{color:var(--text);font-weight:600}
+
+  .reps-box{display:inline-flex;align-items:center;gap:14px;margin-top:16px;padding:16px 22px;border-radius:14px;background:rgba(217,185,110,0.08);border:1px solid rgba(217,185,110,0.2)}
+  .reps-box .reps-icon{width:36px;height:36px;border-radius:10px;background:rgba(217,185,110,0.15);color:var(--gold);display:grid;place-items:center}
+  .reps-box .reps-icon .icn{width:17px;height:17px;stroke-width:1.8}
+  .reps-box .lbl{font-size:11.5px;font-weight:500;color:var(--text-dim);margin-bottom:3px}
+  .reps-box .num{font-family:'Manrope',sans-serif;font-size:22px;font-weight:700;color:var(--gold);line-height:1;letter-spacing:-.02em}
+
+  .pdf-item{display:flex;align-items:center;gap:14px;padding:14px 12px;margin:0 -12px;border-radius:10px;transition:background .25s var(--ease)}
+  .pdf-item:hover{background:rgba(125,168,232,0.04)}
+  .pdf-item + .pdf-item{border-top:1px solid var(--line-soft)}
+  .pdf-item .pdf-icn{width:40px;height:40px;border-radius:11px;background:rgba(217,185,110,0.1);color:var(--gold);display:grid;place-items:center;flex-shrink:0}
+  .pdf-item .pdf-icn .icn{width:17px;height:17px;stroke-width:1.7}
+  .pdf-item .pdf-name{flex:1;min-width:0}
+  .pdf-item .pdf-name .n{font-size:14px;font-weight:600;color:var(--text);margin-bottom:2px}
+  .pdf-item .pdf-name .s{font-size:12px;color:var(--text-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pdf-item .dl{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--blue-bright);padding:6px 12px;border-radius:8px;cursor:pointer;transition:all .2s var(--ease)}
+  .pdf-item .dl:hover{background:rgba(125,168,232,0.1);color:var(--text)}
+  .pdf-item .dl .icn{width:14px;height:14px}
+
+  /* Lista alunos */
+  .list-card{padding:18px 22px;margin-bottom:6px;border-radius:var(--radius);display:flex;align-items:center;gap:16px;border:1px solid transparent;transition:all .3s var(--ease);animation:fadeUp .5s var(--ease-out) both}
+  .list-card:hover{background:rgba(20,42,71,0.4);border-color:var(--line-soft)}
+  .list-card .ini{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,rgba(74,123,200,0.3),rgba(74,123,200,0.15));color:var(--blue-bright);display:grid;place-items:center;flex-shrink:0;font-family:'Manrope',sans-serif;font-size:14px;font-weight:700;border:1px solid rgba(125,168,232,0.2)}
+  .list-card .info{flex:1;min-width:0}
+  .list-card .info .nm{font-size:14.5px;font-weight:600;color:var(--text);margin-bottom:3px}
+  .list-card .info .em{font-size:12.5px;color:var(--text-dim)}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;font-size:11.5px;font-weight:500;border-radius:999px}
+  .pill::before{content:'';width:5px;height:5px;border-radius:50%}
+  .pill.pending{background:rgba(217,185,110,0.1);color:var(--gold);border:1px solid rgba(217,185,110,0.22)}
+  .pill.pending::before{background:var(--gold);animation:pulse 2s infinite}
+  .pill.active{background:rgba(122,168,232,0.1);color:var(--blue-bright);border:1px solid rgba(125,168,232,0.2)}
+  .pill.active::before{background:var(--blue-bright)}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .group-label{font-size:11.5px;font-weight:600;color:var(--text-dim);margin:36px 0 16px}
+
+  /* ========== FORMULÁRIO ========== */
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px}
+  .form-grid .full{grid-column:1/-1}
+  .form-field{position:relative}
+  .form-field label{display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:500;color:var(--text-dim);margin-bottom:8px}
+  .form-field label .hint{font-size:11px;font-weight:400;color:var(--text-faint)}
+  .form-field input, .form-field select, .form-field textarea{width:100%;padding:14px 16px;background:rgba(10,21,38,0.5);border:1px solid var(--line);border-radius:12px;color:var(--text);font-size:14px;outline:none;transition:all .25s var(--ease)}
+  .form-field input::placeholder, .form-field textarea::placeholder{color:var(--text-faint)}
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus{border-color:var(--blue-glow);background:rgba(10,21,38,0.8);box-shadow:0 0 0 3px rgba(74,123,200,0.1)}
+  .form-field textarea{resize:vertical;min-height:100px;line-height:1.5}
+  .form-field select{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='none' stroke='%237B8CA8' stroke-width='1.5' stroke-linecap='round' d='M1 2l5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;padding-right:42px}
+  .form-field select option{background:var(--bg-soft);color:var(--text)}
+
+  /* Upload box */
+  .upload-box{position:relative;border:1.5px dashed var(--line);border-radius:12px;padding:24px 20px;text-align:center;transition:all .25s var(--ease);cursor:pointer;background:rgba(10,21,38,0.3)}
+  .upload-box:hover{border-color:var(--blue-glow);background:rgba(74,123,200,0.05)}
+  .upload-box.uploading{border-color:var(--gold);background:rgba(217,185,110,0.05)}
+  .upload-box.uploaded{border-color:rgba(122,168,232,0.4);background:rgba(74,123,200,0.08)}
+  .upload-box input[type=file]{display:none}
+  .upload-box .upload-icon{width:44px;height:44px;border-radius:12px;background:rgba(74,123,200,0.12);color:var(--blue-bright);display:grid;place-items:center;margin:0 auto 12px}
+  .upload-box .upload-icon .icn{width:20px;height:20px}
+  .upload-box .upload-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px}
+  .upload-box .upload-sub{font-size:12px;color:var(--text-dim)}
+  .upload-box .upload-result{font-size:12.5px;color:var(--green,#5A8F6B);margin-top:10px;word-break:break-all;display:flex;align-items:center;justify-content:center;gap:6px}
+  .upload-box .upload-error{font-size:12.5px;color:#E89090;margin-top:10px}
+  .upload-box .upload-progress{height:4px;background:var(--line);border-radius:2px;margin-top:12px;overflow:hidden}
+  .upload-box .upload-progress .bar{height:100%;background:var(--gold);width:0%;transition:width .3s}
+
+  /* PDF dinâmico */
+  .pdf-list-edit{display:flex;flex-direction:column;gap:10px}
+  .pdf-edit-row{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+  .pdf-edit-row .btn-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(200,80,80,0.1);color:#E89090;border:1px solid rgba(200,80,80,0.2)}
+  .pdf-edit-row .btn-icon:hover{background:rgba(200,80,80,0.2)}
+
+  .form-actions{display:flex;gap:12px;margin-top:32px;padding-top:24px;border-top:1px solid var(--line-soft);flex-wrap:wrap}
+  .form-actions .btn{flex:1;min-width:140px}
+  .form-actions .btn-gold{flex:2}
+
+  /* Modal */
+  .modal-overlay{position:fixed;inset:0;background:rgba(6,16,32,0.75);backdrop-filter:blur(8px);z-index:100;display:grid;place-items:center;padding:20px;animation:fadeIn .3s var(--ease) both}
+  .modal{background:linear-gradient(160deg,var(--bg-soft),var(--bg-deep));border:1px solid var(--line);border-radius:var(--radius-lg);padding:32px;max-width:520px;width:100%;max-height:85vh;overflow-y:auto;animation:modalIn .4s var(--ease-out) both;box-shadow:0 40px 80px -20px rgba(0,0,0,0.6);position:relative}
+  .modal h3{font-size:22px;font-weight:700;margin-bottom:6px}
+  .modal .modal-sub{font-size:13.5px;color:var(--text-dim);margin-bottom:24px}
+  .modal-close{position:absolute;top:20px;right:20px;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--text-dim);transition:all .2s}
+  .modal-close:hover{background:rgba(200,80,80,0.1);color:#E89090}
+  .check-list{display:flex;flex-direction:column;gap:6px;max-height:340px;overflow-y:auto;padding-right:4px}
+  .check-item{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;cursor:pointer;transition:all .2s var(--ease);border:1px solid transparent}
+  .check-item:hover{background:rgba(74,123,200,0.08)}
+  .check-item input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue-glow);cursor:pointer;flex-shrink:0}
+  .check-item .check-info{flex:1;min-width:0}
+  .check-item .check-info .nm{font-size:14px;font-weight:600;margin-bottom:2px}
+  .check-item .check-info .sub{font-size:12px;color:var(--text-dim)}
+  .modal .btn-gold{margin-top:20px}
+
+  /* Toast */
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120%);background:var(--bg-elevated);border:1px solid var(--line);color:var(--text);padding:14px 22px;border-radius:12px;font-size:13.5px;font-weight:500;z-index:200;box-shadow:0 20px 40px -12px rgba(0,0,0,0.6);transition:transform .35s var(--ease-out);display:flex;align-items:center;gap:10px;max-width:90vw}
+  .toast.show{transform:translateX(-50%) translateY(0)}
+  .toast .icn{color:var(--gold);width:18px;height:18px}
+
+  /* Empty state */
+  .empty-state{text-align:center;padding:60px 20px;color:var(--text-dim)}
+  .empty-state .icon-big{width:64px;height:64px;border-radius:18px;background:rgba(74,123,200,0.1);display:grid;place-items:center;color:var(--blue-bright);margin:0 auto 20px}
+  .empty-state .icon-big .icn{width:28px;height:28px}
+  .empty-state h3{font-size:18px;color:var(--text);margin-bottom:8px}
+  .empty-state p{font-size:13.5px;max-width:340px;margin:0 auto 22px;line-height:1.6}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes modalIn{from{opacity:0;transform:scale(.96) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+
+  @media(max-width:1000px){
+    .auth{grid-template-columns:1fr}
+    .auth-form-wrap::before{display:none}
+    .app{grid-template-columns:1fr}
+    .sidebar{display:none}
+    .main{padding:28px 20px}
+    .auth-hero{padding:32px 24px}
+    .auth-hero h1{font-size:42px}
+    .topbar h1{font-size:28px}
+    .stats{grid-template-columns:1fr}
+    .stat{padding:16px 0 !important}
+    .stat + .stat::before{left:auto;right:0;top:0;bottom:auto;width:100%;height:1px}
+    .stat + .stat{padding-top:24px}
+    .ex-header{flex-direction:column}
+    .ex-header h1{font-size:32px}
+    .form-grid{grid-template-columns:1fr}
+    .pdf-edit-row{grid-template-columns:1fr}
+    .topbar{flex-direction:column;gap:16px}
+    .topbar-actions{width:100%;justify-content:flex-end}
+  }
+  ::-webkit-scrollbar{width:8px}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::-webkit-scrollbar-thumb{background:rgba(125,168,232,0.15);border-radius:10px}
+  ::-webkit-scrollbar-thumb:hover{background:rgba(125,168,232,0.3)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4Z"/><path d="M19 11a7 7 0 0 1-14 0"/><path d="M12 18v3"/><path d="M8 21h8"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h2"/><path d="M7 8v8"/><path d="M11 5v14"/><path d="M15 9v6"/><path d="M19 6v12"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6v18h12V9z"/><path d="M14 3v6h6"/><path d="M9 14h6M9 17h4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M17 5a3.5 3.5 0 0 1 0 7"/><path d="M22 20c0-3-2-5-5-5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M11 4H4v16h16v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M5 6v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18L18 6"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 21V9M7 13l5-5 5 5M4 3h16"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  </defs>
+</svg>
+
+<div id="toast" class="toast"></div>
+
+<!-- ============================================================ -->
+<!-- LOGIN -->
+<!-- ============================================================ -->
+<div id="screen-login" class="auth">
+  <div class="auth-hero">
+    <div class="brand">
+      <div class="brand-mark"><svg class="icn"><use href="#i-mic"/></svg></div>
+      <div class="brand-text">Comunidade Meu Canto<small>Estúdio Vocal</small></div>
+    </div>
+    <div class="auth-hero-content">
+      <span class="eyebrow">Bem-vindo de volta</span>
+      <h1>Sua voz<br>encontra seu <em>caminho</em>.</h1>
+      <p class="lead">Um espaço leve para estudar canto com cuidado, técnica e acompanhamento próximo.</p>
+    </div>
+  </div>
+  <div class="auth-form-wrap">
+    <div class="auth-card">
+      <span class="eyebrow">Acesse sua conta</span>
+      <h2>Bem-vindo de volta</h2>
+      <p class="lead">Entre para continuar seus estudos.</p>
+      <div class="field"><label>E-mail</label><input type="email" placeholder="seu@email.com"></div>
+      <div class="field"><label>Senha</label><input type="password" placeholder="••••••••"></div>
+      <button class="btn btn-gold btn-block" onclick="go('screen-student-dash')">Entrar</button>
+      <div class="auth-switch">Ainda não tem conta? <a href="#" onclick="go('screen-register');return false">Solicite seu acesso</a></div>
+      <div class="demo-link"><a href="#" onclick="go('screen-admin-dash');return false">Área do administrador</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- CADASTRO -->
+<!-- ============================================================ -->
+<div id="screen-register" class="auth hidden">
+  <div class="auth-hero">
+    <div class="brand">
+      <div class="brand-mark"><svg class="icn"><use href="#i-mic"/></svg></div>
+      <div class="brand-text">Comunidade Meu Canto<small>Estúdio Vocal</small></div>
+    </div>
+    <div class="auth-hero-content">
+      <span class="eyebrow">Novo cadastro</span>
+      <h1>Um novo<br>começo para <em>sua voz</em>.</h1>
+      <p class="lead">Envie seu cadastro e em breve você receberá uma confirmação.</p>
+    </div>
+  </div>
+  <div class="auth-form-wrap">
+    <div class="auth-card">
+      <span class="eyebrow">Solicitar acesso</span>
+      <h2>Crie sua conta</h2>
+      <p class="lead">Preencha seus dados para começar.</p>
+      <div class="field"><label>Nome completo</label><input type="text" placeholder="Seu nome" id="reg-name"></div>
+      <div class="field"><label>E-mail</label><input type="email" placeholder="seu@email.com" id="reg-email"></div>
+      <div class="field"><label>Senha</label><input type="password" placeholder="Mínimo 8 caracteres"></div>
+      <div class="field"><label>Confirmar senha</label><input type="password" placeholder="Repita a senha"></div>
+      <button class="btn btn-gold btn-block" onclick="registerStudent()">Solicitar acesso</button>
+      <div class="auth-switch">Já tem conta? <a href="#" onclick="go('screen-login');return false">Entrar</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- DASHBOARD ALUNO -->
+<!-- ============================================================ -->
+<div id="screen-student-dash" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><svg class="icn"><use href="#i-mic"/></svg></div>
+      <div class="brand-text">Meu Canto<small>Área do aluno</small></div>
+    </div>
+    <div class="nav">
+      <div class="nav-item active"><svg class="icn"><use href="#i-home"/></svg> Início</div>
+      <div class="nav-item"><svg class="icn"><use href="#i-target"/></svg> Meus Exercícios</div>
+      <div class="nav-item"><svg class="icn"><use href="#i-file"/></svg> Materiais</div>
+      <div class="nav-item"><svg class="icn"><use href="#i-user"/></svg> Meu Perfil</div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="nav-item" onclick="go('screen-login')"><svg class="icn"><use href="#i-logout"/></svg> Sair</div>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <span class="eyebrow">Que bom te ver por aqui</span>
+        <h1 id="student-greeting">Olá, Ana.</h1>
+        <p class="sub" id="student-sub">Seus exercícios estão aqui.</p>
+      </div>
+      <div class="avatar" id="student-avatar">AC</div>
+    </div>
+    <div class="stats" id="student-stats"></div>
+    <div class="section-head"><h2>Meus exercícios</h2></div>
+    <div class="cards" id="student-exercises"></div>
+  </main>
+</div>
+
+<!-- ============================================================ -->
+<!-- PÁGINA DO EXERCÍCIO -->
+<!-- ============================================================ -->
+<div id="screen-exercise" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><svg class="icn"><use href="#i-mic"/></svg></div>
+      <div class="brand-text">Meu Canto<small>Área do aluno</small></div>
+    </div>
+    <div class="nav">
+      <div class="nav-item" onclick="go('screen-student-dash')"><svg class="icn"><use href="#i-home"/></svg> Início</div>
+      <div class="nav-item active"><svg class="icn"><use href="#i-target"/></svg> Meus Exercícios</div>
+      <div class="nav-item"><svg class="icn"><use href="#i-file"/></svg> Materiais</div>
+      <div class="nav-item"><svg class="icn"><use href="#i-user"/></svg> Meu Perfil</div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="nav-item" onclick="go('screen-login')"><svg class="icn"><use href="#i-logout"/></svg> Sair</div>
+    </div>
+  </aside>
+  <main class="main" id="exercise-page"></main>
+</div>
+
+<!-- ============================================================ -->
+<!-- DASHBOARD ADMIN -->
+<!-- ============================================================ -->
+<div id="screen-admin-dash" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><svg class="icn"><use href="#i-settings"/></svg></div>
+      <div class="brand-text">Meu Canto<small>Administração</small></div>
+    </div>
+    <div class="nav">
+      <div class="nav-item active" onclick="go('screen-admin-dash')"><svg class="icn"><use href="#i-chart"/></svg> Painel</div>
+      <div class="nav-item" onclick="go('screen-admin-students')"><svg class="icn"><use href="#i-users"/></svg> Alunos <span class="badge-count" id="nav-pending-count">0</span></div>
+      <div class="nav-item" onclick="go('screen-admin-repo')"><svg class="icn"><use href="#i-target"/></svg> Repositório</div>
+      <div class="nav-item" onclick="go('screen-admin-create')"><svg class="icn"><use href="#i-plus"/></svg> Criar Exercício</div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="nav-item" onclick="go('screen-login')"><svg class="icn"><use href="#i-logout"/></svg> Sair</div>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <span class="eyebrow">Visão geral</span>
+        <h1>Painel do Estúdio</h1>
+        <p class="sub">Acompanhe a atividade dos alunos e o conteúdo da plataforma.</p>
+      </div>
+      <div class="avatar">AD</div>
+    </div>
+    <div class="stats" id="admin-stats"></div>
+    <div class="section-head"><h2>Ações rápidas</h2></div>
+    <div class="cards">
+      <div class="ex-card" onclick="go('screen-admin-students')">
+        <div class="num">01</div>
+        <div class="icon-wrap"><svg class="icn"><use href="#i-users"/></svg></div>
+        <h3>Liberar acessos</h3>
+        <p id="quick-pending-text">Nenhuma solicitação pendente.</p>
+      </div>
+      <div class="ex-card" onclick="go('screen-admin-create')">
+        <div class="num">02</div>
+        <div class="icon-wrap"><svg class="icn"><use href="#i-plus"/></svg></div>
+        <h3>Criar exercício</h3>
+        <p>Adicione novos exercícios com vídeo, áudio, PDFs e instruções.</p>
+      </div>
+      <div class="ex-card" onclick="go('screen-admin-repo')">
+        <div class="num">03</div>
+        <div class="icon-wrap"><svg class="icn"><use href="#i-target"/></svg></div>
+        <h3>Repositório</h3>
+        <p>Gerencie, edite e atribua os exercícios criados.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ============================================================ -->
+<!-- ADMIN: REPOSITÓRIO -->
+<!-- ============================================================ -->
+<div id="screen-admin-repo" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><svg class="icn"><use href="#i-settings"/></svg></div>
+      <div class="brand-text">Meu Canto<small>Administração</small></div>
+    </div>
+    <div class="nav">
+      <div class="nav-item" onclick="go('screen-admin-dash')"><svg class="icn"><use href="#i-chart"/></svg> Painel</div>
+      <div class="nav-item" onclick="go('screen-admin-students')"><svg class="icn"><use href="#i-users"/></svg> Alunos</div>
+      <div class="nav-item active" onclick="go('screen-admin-repo')"><svg class="icn"><use href="#i-target"/></svg> Repositório</div>
+      <div class="nav-item" onclick="go('screen-admin-create')"><svg class="icn"><use href="#i-plus"/></svg> Criar Exercício</div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="nav-item" onclick="go('screen-login')"><svg class="icn"><use href="#i-logout"/></svg> Sair</div>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <span class="eyebrow">Conteúdo</span>
+        <h1>Repositório de Exercícios</h1>
+        <p class="sub">Crie, edite, exclua e atribua exercícios aos alunos.</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-gold btn-sm" onclick="openExerciseForm()">
+          <svg class="icn" style="width:15px;height:15px"><use href="#i-plus"/></svg> Novo exercício
+        </button>
+      </div>
+    </div>
+    <div class="form-field" style="margin-bottom:24px;max-width:420px">
+      <input type="text" id="repo-search" placeholder="Buscar por título ou categoria..." oninput="renderRepo()">
+    </div>
+    <div class="cards" id="repo-list"></div>
+  </main>
+</div>
+
+<!-- ============================================================ -->
+<!-- ADMIN: CRIAR / EDITAR EXERCÍCIO -->
+<!-- ============================================================ -->
+<div id="screen-admin-create" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><svg class="icn"><use href="#i-settings"/></svg></div>
+      <div class="brand-text">Meu Canto<small>Administração</small></div>
+    </div>
+    <div class="nav">
+      <div class="nav-item" onclick="go('screen-admin-dash')"><svg class="icn"><use href="#i-chart"/></svg> Painel</div>
+      <div class="nav-item" onclick="go('screen-admin-students')"><svg class="icn"><use href="#i-users"/></svg> Alunos</div>
+      <div class="nav-item" onclick="go('screen-admin-repo')"><svg class="icn"><use href="#i-target"/></svg> Repositório</div>
+      <div class="nav-item active" onclick="go('screen-admin-create')"><svg class="icn"><use href="#i-plus"/></svg> Criar Exercício</div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="nav-item" onclick="go('screen-login')"><svg class="icn"><use href="#i-logout"/></svg> Sair</div>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <span class="eyebrow" id="form-eyebrow">Novo conteúdo</span>
+        <h1 id="form-title">Criar Exercício</h1>
+        <p class="sub">Faça upload dos arquivos ou cole links. Tudo fica salvo no Supabase.</p>
+      </div>
+    </div>
+    <form id="exercise-form" class="form-grid" onsubmit="saveExercise(event)">
+      <input type="hidden" id="f-id">
+
+      <div class="form-field full">
+        <label>Título do exercício</label>
+        <input type="text" id="f-title" placeholder="Ex: Respiração Diafragmática" required>
+      </div>
+
+      <div class="form-field">
+        <label>Categoria</label>
+        <select id="f-category">
+          <option value="Respiração">Respiração</option>
+          <option value="Vocalizes">Vocalizes</option>
+          <option value="Afinação">Afinação</option>
+          <option value="Ressonância">Ressonância</option>
+          <option value="Apoio">Apoio</option>
+          <option value="Interpretação">Interpretação</option>
+          <option value="Aquecimento">Aquecimento</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label>Nível</label>
+        <select id="f-level">
+          <option value="Iniciante">Iniciante</option>
+          <option value="Intermediário">Intermediário</option>
+          <option value="Avançado">Avançado</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label>Quantidade de repetições <span class="hint">vezes</span></label>
+        <input type="number" id="f-reps" min="1" value="8" required>
+      </div>
+
+      <div class="form-field">
+        <label>Duração estimada <span class="hint">minutos</span></label>
+        <input type="number" id="f-duration" min="1" value="10" required>
+      </div>
+
+      <div class="form-field full">
+        <label>Descrição e função do exercício</label>
+        <textarea id="f-description" placeholder="Explique o objetivo do exercício, sua função técnica e como executá-lo..." required></textarea>
+      </div>
+
+      <!-- VÍDEO: upload OU link -->
+      <div class="form-field full">
+        <label>Vídeo de execução <span class="hint">Upload direto ou link do YouTube</span></label>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="upload-box" id="video-upload-box" onclick="document.getElementById('video-file').click()">
+            <input type="file" id="video-file" accept="video/*" onchange="uploadToSupabase(this, 'video')">
+            <div class="upload-icon"><svg class="icn"><use href="#i-upload"/></svg></div>
+            <div class="upload-title">Enviar arquivo de vídeo</div>
+            <div class="upload-sub">MP4, WebM · até 50MB (hospedagem direta, sem YouTube)</div>
+            <div class="upload-progress hidden" id="video-progress"><div class="bar" id="video-progress-bar"></div></div>
+            <div class="upload-result hidden" id="video-result"></div>
+            <div class="upload-error hidden" id="video-error"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;color:var(--text-faint);font-size:12px">
+            <span style="flex:1;height:1px;background:var(--line)"></span> ou cole um link
+            <span style="flex:1;height:1px;background:var(--line)"></span>
+          </div>
+          <input type="url" id="f-video" placeholder="https://www.youtube.com/watch?v=..." style="width:100%;padding:14px 16px;background:rgba(10,21,38,0.5);border:1px solid var(--line);border-radius:12px;color:var(--text);font-size:14px;outline:none">
+        </div>
+      </div>
+
+      <!-- ÁUDIO: upload OU link -->
+      <div class="form-field full">
+        <label>Áudio de acompanhamento <span class="hint">Upload direto ou link .mp3</span></label>
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="upload-box" id="audio-upload-box" onclick="document.getElementById('audio-file').click()">
+            <input type="file" id="audio-file" accept="audio/*" onchange="uploadToSupabase(this, 'audio')">
+            <div class="upload-icon"><svg class="icn"><use href="#i-upload"/></svg></div>
+            <div class="upload-title">Enviar arquivo de áudio</div>
+            <div class="upload-sub">MP3, WAV, OGG · até 20MB</div>
+            <div class="upload-progress hidden" id="audio-progress"><div class="bar" id="audio-progress-bar"></div></div>
+            <div class="upload-result hidden" id="audio-result"></div>
+            <div class="upload-error hidden" id="audio-error"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;color:var(--text-faint);font-size:12px">
+            <span style="flex:1;height:1px;background:var(--line)"></span> ou cole um link
+            <span style="flex:1;height:1px;background:var(--line)"></span>
+          </div>
+          <input type="url" id="f-audio" placeholder="https://exemplo.com/audio.mp3" style="width:100%;padding:14px 16px;background:rgba(10,21,38,0.5);border:1px solid var(--line);border-radius:12px;color:var(--text);font-size:14px;outline:none">
+        </div>
+      </div>
+
+      <!-- PDFs -->
+      <div class="form-field full">
+        <label>Materiais de apoio (PDFs)</label>
+        <div class="pdf-list-edit" id="pdf-list-edit"></div>
+        <button type="button" class="btn btn-outline btn-sm" style="margin-top:12px" onclick="addPdfRow()">
+          <svg class="icn" style="width:14px;height:14px"><use href="#i-plus"/></svg> Adicionar PDF (upload)
+        </button>
+      </div>
+
+      <div class="form-actions full">
+        <button type="button" class="btn btn-ghost" onclick="go('screen-admin-repo')">Cancelar</button>
+        <button type="submit" class="btn btn-gold">
+          <svg class="icn" style="width:15px;height:15px"><use href="#i-save"/></svg>
+          <span id="form-submit-label">Salvar exercício</span>
+        </button>
+      </div>
+    </form>
+  </main>
+</div>
+
+<!-- ============================================================ -->
+<!-- ADMIN: ALUNOS -->
+<!-- ============================================================ -->
+<div id="screen-admin-students" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark"><svg class="icn"><use href="#i-settings"/></svg></div>
+      <div class="brand-text">Meu Canto<small>Administração</small></div>
+    </div>
+    <div class="nav">
+      <div class="nav-item" onclick="go('screen-admin-dash')"><svg class="icn"><use href="#i-chart"/></svg> Painel</div>
+      <div class="nav-item active" onclick="go('screen-admin-students')"><svg class="icn"><use href="#i-users"/></svg> Alunos</div>
+      <div class="nav-item" onclick="go('screen-admin-repo')"><svg class="icn"><use href="#i-target"/></svg> Repositório</div>
+      <div class="nav-item" onclick="go('screen-admin-create')"><svg class="icn"><use href="#i-plus"/></svg> Criar Exercício</div>
+    </div>
+    <div class="sidebar-foot">
+      <div class="nav-item" onclick="go('screen-login')"><svg class="icn"><use href="#i-logout"/></svg> Sair</div>
+    </div>
+  </aside>
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <span class="eyebrow">Gestão de acesso</span>
+        <h1>Alunos</h1>
+        <p class="sub">Aprove cadastros, gerencie atribuições e acompanhe os alunos.</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-outline btn-sm" onclick="addDemoStudent()">
+          <svg class="icn" style="width:14px;height:14px"><use href="#i-plus"/></svg> Aluno demo
+        </button>
+      </div>
+    </div>
+    <div id="pending-list"></div>
+    <div id="active-list"></div>
+  </main>
+</div>
+
+<!-- Modal atribuir -->
+<div id="modal-assign" class="modal-overlay hidden">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('modal-assign')"><svg class="icn"><use href="#i-x"/></svg></button>
+    <h3 id="modal-assign-title">Atribuir exercícios</h3>
+    <p class="modal-sub" id="modal-assign-sub"></p>
+    <div class="check-list" id="modal-assign-list"></div>
+    <button class="btn btn-gold btn-block" onclick="saveAssignment()">Salvar atribuições</button>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   CONFIGURAÇÃO SUPABASE
+   Substitua pelas suas credenciais do projeto Supabase
+   ============================================================ */
+const SUPABASE_URL = 'https://SEU_PROJETO.supabase.co';
+const SUPABASE_ANON_KEY = 'SUA_ANON_KEY_AQUI';
+const BUCKET_NAME = 'meucanto'; // nome do bucket público que você criar
+
+let supabaseClient = null;
+
+function initSupabase() {
+  if (SUPABASE_URL.includes('SEU_PROJETO')) {
+    console.warn('⚠️ Supabase não configurado. Uploads não funcionarão. Edite SUPABASE_URL e SUPABASE_ANON_KEY.');
+    return;
+  }
+  supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+}
+
+/* ============================================================
+   UPLOAD PARA SUPABASE STORAGE
+   ============================================================ */
+async function uploadToSupabase(input, type) {
+  const file = input.files[0];
+  if (!file) return;
+
+  const box = document.getElementById(`${type}-upload-box`);
+  const progress = document.getElementById(`${type}-progress`);
+  const progressBar = document.getElementById(`${type}-progress-bar`);
+  const result = document.getElementById(`${type}-result`);
+  const error = document.getElementById(`${type}-error`);
+  const linkInput = document.getElementById(type === 'video' ? 'f-video' : 'f-audio');
+
+  // Reset
+  error.classList.add('hidden');
+  result.classList.add('hidden');
+  box.classList.remove('uploaded');
+  box.classList.add('uploading');
+  progress.classList.remove('hidden');
+  progressBar.style.width = '0%';
+
+  if (!supabaseClient) {
+    box.classList.remove('uploading');
+    progress.classList.add('hidden');
+    error.textContent = 'Supabase não configurado. Preencha as credenciais no código.';
+    error.classList.remove('hidden');
+    return;
+  }
+
+  // Validação de tamanho
+  const maxSize = type === 'video' ? 50 * 1024 * 1024 : 20 * 1024 * 1024;
+  if (file.size > maxSize) {
+    box.classList.remove('uploading');
+    progress.classList.add('hidden');
+    error.textContent = `Arquivo muito grande. Máximo: ${type === 'video' ? '50MB' : '20MB'}.`;
+    error.classList.remove('hidden');
+    return;
+  }
+
+  const ext = file.name.split('.').pop();
+  const path = `${type}s/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+
+  try {
+    progressBar.style.width = '30%';
+
+    const { data, error: uploadError } = await supabaseClient
+      .storage
+      .from(BUCKET_NAME)
+      .upload(path, file, { cacheControl: '3600', upsert: false });
+
+    if (uploadError) throw uploadError;
+
+    progressBar.style.width = '90%';
+
+    // Gera link público
+    const { data: urlData } = supabaseClient
+      .storage
+      .from(BUCKET_NAME)
+      .getPublicUrl(path);
+
+    const publicUrl = urlData.publicUrl;
+    progressBar.style.width = '100%';
+
+    setTimeout(() => {
+      box.classList.remove('uploading');
+      box.classList.add('uploaded');
+      progress.classList.add('hidden');
+      result.innerHTML = `<svg class="icn" style="width:14px;height:14px"><use href="#i-check"/></svg> Upload concluído! Link preenchido.`;
+      result.classList.remove('hidden');
+      linkInput.value = publicUrl;
+      toast('Upload concluído.');
+    }, 400);
+
+  } catch (err) {
+    console.error(err);
+    box.classList.remove('uploading');
+    progress.classList.add('hidden');
+    error.textContent = `Erro no upload: ${err.message}`;
+    error.classList.remove('hidden');
+  }
+}
+
+/* ============================================================
+   ESTADO + PERSISTÊNCIA (localStorage para demo)
+   ============================================================ */
+const STORAGE_KEY = 'meucanto_v2';
+let state = { exercises: [], students: [], assignments: {} };
+let editingExerciseId = null;
+
+function seedData() {
+  if (state.exercises.length === 0) {
+    state.exercises = [
+      { id:'ex1', title:'Respiração Diafragmática', category:'Respiração', level:'Iniciante',
+        description:'Este exercício apresenta a base de toda técnica vocal: a respiração diafragmática.\n\nFunção: desenvolver o apoio respiratório, ampliar a capacidade pulmonar e criar estabilidade para sustentar notas longas.',
+        reps:8, duration:10, video:'', audio:'',
+        pdfs:[{name:'Guia de Respiração', url:'#'}], createdAt:Date.now() },
+      { id:'ex2', title:'Vocalizes Ascendentes', category:'Vocalizes', level:'Intermediário',
+        description:'Amplie sua extensão vocal com segurança entre os registros.\n\nFunção: transição suave entre peito e cabeça.',
+        reps:6, duration:15, video:'', audio:'',
+        pdfs:[], createdAt:Date.now()+1 },
+      { id:'ex3', title:'Afinação e Ressonância', category:'Afinação', level:'Iniciante',
+        description:'Perceba, ajuste e explore os ressonadores naturais da voz.\n\nFunção: treinar o ouvido harmônico.',
+        reps:10, duration:12, video:'', audio:'', pdfs:[], createdAt:Date.now()+2 }
+    ];
+  }
+  if (state.students.length === 0) {
+    state.students = [
+      {id:'s1', name:'Ana Costa', email:'ana@email.com', status:'active', createdAt:Date.now()-86400000*5},
+      {id:'s2', name:'Pedro Santos', email:'pedro@email.com', status:'active', createdAt:Date.now()-86400000*3},
+      {id:'s3', name:'João Oliveira', email:'joao@email.com', status:'pending', createdAt:Date.now()-7200000},
+      {id:'s4', name:'Maria Andrade', email:'maria@email.com', status:'pending', createdAt:Date.now()-18000000}
+    ];
+  }
+  if (Object.keys(state.assignments).length === 0) {
+    state.assignments = { s1:['ex1','ex2','ex3'], s2:['ex1'] };
+  }
+}
+
+function saveState(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+function loadState(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      state.exercises = p.exercises || [];
+      state.students = p.students || [];
+      state.assignments = p.assignments || {};
+    }
+  } catch(e){ console.error(e); }
+  seedData();
+  saveState();
+}
+
+/* ============================================================
+   NAVEGAÇÃO
+   ============================================================ */
+function go(id){
+  document.querySelectorAll('.auth, .app').forEach(el=>el.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(id==='screen-admin-dash') renderAdminDash();
+  if(id==='screen-admin-repo') renderRepo();
+  if(id==='screen-admin-students') renderStudents();
+  if(id==='screen-student-dash') renderStudentDash();
+}
+
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.innerHTML = `<svg class="icn"><use href="#i-check"/></svg>${msg}`;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+/* ============================================================
+   REGISTRO
+   ============================================================ */
+function registerStudent(){
+  const name = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  if(!name || !email){ alert('Preencha nome e e-mail.'); return; }
+  state.students.push({ id:'s'+Date.now(), name, email, status:'pending', createdAt:Date.now() });
+  saveState();
+  toast('Cadastro enviado. Aguarde liberação.');
+  go('screen-login');
+}
+
+/* ============================================================
+   RENDER: ADMIN
+   ============================================================ */
+function renderAdminDash(){
+  const pending = state.students.filter(s=>s.status==='pending').length;
+  const active = state.students.filter(s=>s.status==='active').length;
+  document.getElementById('admin-stats').innerHTML = `
+    <div class="stat"><div class="lbl">Alunos ativos</div><div class="val">${String(active).padStart(2,'0')}</div></div>
+    <div class="stat"><div class="lbl">Solicitações pendentes</div><div class="val">${String(pending).padStart(2,'0')}</div></div>
+    <div class="stat"><div class="lbl">Exercícios no repositório</div><div class="val">${String(state.exercises.length).padStart(2,'0')}</div></div>
+  `;
+  document.getElementById('nav-pending-count').textContent = pending;
+  document.getElementById('quick-pending-text').textContent =
+    pending === 0 ? 'Nenhuma solicitação pendente.' : `${pending} cadastro${pending>1?'s':''} aguardando aprovação.`;
+}
+
+function renderRepo(){
+  const search = (document.getElementById('repo-search')?.value || '').toLowerCase().trim();
+  const list = document.getElementById('repo-list');
+  let items = [...state.exercises].sort((a,b)=>b.createdAt - a.createdAt);
+  if (search) items = items.filter(e => e.title.toLowerCase().includes(search) || e.category.toLowerCase().includes(search));
+
+  if (items.length === 0) {
+    list.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+      <div class="icon-big"><svg class="icn"><use href="#i-target"/></svg></div>
+      <h3>${search ? 'Nenhum resultado' : 'Repositório vazio'}</h3>
+      <p>${search ? 'Tente outro termo.' : 'Crie seu primeiro exercício.'}</p>
+      ${!search ? '<button class="btn btn-gold" onclick="openExerciseForm()">Criar exercício</button>' : ''}
+    </div>`;
+    return;
+  }
+
+  list.innerHTML = items.map((ex, i) => {
+    const assignedCount = Object.values(state.assignments).filter(arr => arr.includes(ex.id)).length;
+    return `<div class="ex-card">
+      <div class="num">${String(i+1).padStart(2,'0')}</div>
+      <div class="icon-wrap"><svg class="icn"><use href="#i-${iconForCategory(ex.category)}"/></svg></div>
+      <h3>${escapeHtml(ex.title)}</h3>
+      <p>${escapeHtml(truncate(ex.description, 90))}</p>
+      <div class="meta">
+        <span><svg class="icn"><use href="#i-clock"/></svg>${ex.duration} min</span>
+        <span><svg class="icn"><use href="#i-repeat"/></svg>${ex.reps}x</span>
+        <span><svg class="icn"><use href="#i-file"/></svg>${ex.pdfs.length} PDF${ex.pdfs.length!==1?'s':''}</span>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation();openExerciseForm('${ex.id}')"><svg class="icn" style="width:13px;height:13px"><use href="#i-edit"/></svg> Editar</button>
+        <button class="btn btn-outline btn-sm" onclick="event.stopPropagation();openAssignModal('${ex.id}')"><svg class="icn" style="width:13px;height:13px"><use href="#i-users"/></svg> Atribuir (${assignedCount})</button>
+        <button class="btn btn-danger btn-sm" onclick="event.stopPropagation();deleteExercise('${ex.id}')"><svg class="icn" style="width:13px;height:13px"><use href="#i-trash"/></svg></button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function iconForCategory(cat){
+  const m = {'Respiração':'wave','Vocalizes':'mic','Afinação':'target','Ressonância':'wave','Apoio':'wave','Interpretação':'mic','Aquecimento':'wave'};
+  return m[cat] || 'mic';
+}
+
+/* ============================================================
+   CRIAR / EDITAR
+   ============================================================ */
+function openExerciseForm(id=null){
+  editingExerciseId = id;
+  document.getElementById('exercise-form').reset();
+  document.getElementById('pdf-list-edit').innerHTML = '';
+  document.getElementById('video-result').classList.add('hidden');
+  document.getElementById('audio-result').classList.add('hidden');
+  document.getElementById('video-error').classList.add('hidden');
+  document.getElementById('audio-error').classList.add('hidden');
+  document.getElementById('video-upload-box').classList.remove('uploaded','uploading');
+  document.getElementById('audio-upload-box').classList.remove('uploaded','uploading');
+
+  if(id){
+    const ex = state.exercises.find(e => e.id === id);
+    if(!ex) return;
+    document.getElementById('form-eyebrow').textContent = 'Editando conteúdo';
+    document.getElementById('form-title').textContent = 'Editar Exercício';
+    document.getElementById('form-submit-label').textContent = 'Salvar alterações';
+    document.getElementById('f-id').value = ex.id;
+    document.getElementById('f-title').value = ex.title;
+    document.getElementById('f-category').value = ex.category;
+    document.getElementById('f-level').value = ex.level;
+    document.getElementById('f-reps').value = ex.reps;
+    document.getElementById('f-duration').value = ex.duration;
+    document.getElementById('f-description').value = ex.description;
+    document.getElementById('f-video').value = ex.video || '';
+    document.getElementById('f-audio').value = ex.audio || '';
+    (ex.pdfs || []).forEach(p => addPdfRow(p.name, p.url));
+  } else {
+    document.getElementById('form-eyebrow').textContent = 'Novo conteúdo';
+    document.getElementById('form-title').textContent = 'Criar Exercício';
+    document.getElementById('form-submit-label').textContent = 'Salvar exercício';
+    document.getElementById('f-id').value = '';
+    addPdfRow();
+  }
+  go('screen-admin-create');
+}
+
+function addPdfRow(name='', url=''){
+  const list = document.getElementById('pdf-list-edit');
+  const row = document.createElement('div');
+  row.className = 'pdf-edit-row';
+  row.innerHTML = `
+    <div class="form-field" style="margin:0"><input type="text" class="pdf-name" placeholder="Nome do PDF" value="${escapeAttr(name)}"></div>
+    <div class="form-field" style="margin:0"><input type="url" class="pdf-url" placeholder="https://exemplo.com/arquivo.pdf" value="${escapeAttr(url)}"></div>
+    <button type="button" class="btn-icon" onclick="this.parentElement.remove()"><svg class="icn" style="width:16px;height:16px"><use href="#i-x"/></svg></button>
+  `;
+  list.appendChild(row);
+}
+
+function saveExercise(e){
+  e.preventDefault();
+  const id = document.getElementById('f-id').value;
+  const pdfRows = [...document.querySelectorAll('#pdf-list-edit .pdf-edit-row')];
+  const pdfs = pdfRows.map(r => ({ name: r.querySelector('.pdf-name').value.trim(), url: r.querySelector('.pdf-url').value.trim() })).filter(p => p.name || p.url);
+
+  const data = {
+    title: document.getElementById('f-title').value.trim(),
+    category: document.getElementById('f-category').value,
+    level: document.getElementById('f-level').value,
+    reps: parseInt(document.getElementById('f-reps').value) || 1,
+    duration: parseInt(document.getElementById('f-duration').value) || 1,
+    description: document.getElementById('f-description').value.trim(),
+    video: document.getElementById('f-video').value.trim(),
+    audio: document.getElementById('f-audio').value.trim(),
+    pdfs
+  };
+
+  if(!data.title || !data.description){ alert('Preencha título e descrição.'); return; }
+
+  if(id){
+    const idx = state.exercises.findIndex(x => x.id === id);
+    if(idx >= 0) state.exercises[idx] = { ...state.exercises[idx], ...data };
+    toast('Exercício atualizado.');
+  } else {
+    state.exercises.push({ id:'ex'+Date.now(), ...data, createdAt:Date.now() });
+    toast('Exercício criado.');
+  }
+  saveState();
+  go('screen-admin-repo');
+}
+
+function deleteExercise(id){
+  const ex = state.exercises.find(e => e.id === id);
+  if(!ex || !confirm(`Excluir "${ex.title}"?`)) return;
+  state.exercises = state.exercises.filter(e => e.id !== id);
+  Object.keys(state.assignments).forEach(sid => {
+    state.assignments[sid] = state.assignments[sid].filter(eid => eid !== id);
+  });
+  saveState();
+  renderRepo();
+  toast('Exercício excluído.');
+}
+
+/* ============================================================
+   ATRIBUIÇÃO
+   ============================================================ */
+function openAssignModal(exerciseId){
+  const ex = state.exercises.find(e => e.id === exerciseId);
+  if(!ex) return;
+  const active = state.students.filter(s => s.status === 'active');
+  if(active.length === 0){ alert('Nenhum aluno ativo ainda.'); return; }
+  document.getElementById('modal-assign-title').textContent = 'Atribuir a alunos';
+  document.getElementById('modal-assign-sub').textContent = `Marque os alunos que receberão "${ex.title}".`;
+  const list = document.getElementById('modal-assign-list');
+  list.innerHTML = active.map(s => {
+    const checked = (state.assignments[s.id] || []).includes(exerciseId) ? 'checked' : '';
+    return `<label class="check-item"><input type="checkbox" value="${s.id}" ${checked}><div class="check-info"><div class="nm">${escapeHtml(s.name)}</div><div class="sub">${escapeHtml(s.email)}</div></div></label>`;
+  }).join('');
+  list.dataset.exerciseId = exerciseId;
+  list.dataset.mode = 'by-exercise';
+  document.getElementById('modal-assign').classList.remove('hidden');
+}
+
+function openAssignModalByStudent(studentId){
+  const s = state.students.find(x => x.id === studentId);
+  if(!s) return;
+  if(state.exercises.length === 0){ alert('Nenhum exercício criado.'); return; }
+  document.getElementById('modal-assign-title').textContent = `Exercícios de ${s.name}`;
+  document.getElementById('modal-assign-sub').textContent = 'Marque os exercícios que este aluno verá.';
+  const list = document.getElementById('modal-assign-list');
+  list.innerHTML = state.exercises.map(ex => {
+    const checked = (state.assignments[studentId] || []).includes(ex.id) ? 'checked' : '';
+    return `<label class="check-item"><input type="checkbox" value="${ex.id}" ${checked}><div class="check-info"><div class="nm">${escapeHtml(ex.title)}</div><div class="sub">${escapeHtml(ex.category)} · ${ex.reps}x · ${ex.duration} min</div></div></label>`;
+  }).join('');
+  list.dataset.studentId = studentId;
+  list.dataset.mode = 'by-student';
+  document.getElementById('modal-assign').classList.remove('hidden');
+}
+
+function saveAssignment(){
+  const list = document.getElementById('modal-assign-list');
+  if(list.dataset.mode === 'by-exercise'){
+    const exId = list.dataset.exerciseId;
+    [...list.querySelectorAll('input[type=checkbox]')].forEach(i => {
+      const sid = i.value;
+      state.assignments[sid] = state.assignments[sid] || [];
+      if(i.checked && !state.assignments[sid].includes(exId)) state.assignments[sid].push(exId);
+      else if(!i.checked) state.assignments[sid] = state.assignments[sid].filter(x => x !== exId);
+    });
+  } else {
+    state.assignments[list.dataset.studentId] = [...list.querySelectorAll('input:checked')].map(i => i.value);
+  }
+  saveState();
+  closeModal('modal-assign');
+  toast('Atribuições salvas.');
+  renderRepo();
+  if(!document.getElementById('screen-admin-students').classList.contains('hidden')) renderStudents();
+}
+
+function closeModal(id){ document.getElementById(id).classList.add('hidden'); }
+
+/* ============================================================
+   ALUNOS
+   ============================================================ */
+function renderStudents(){
+  const pending = state.students.filter(s => s.status === 'pending');
+  const active = state.students.filter(s => s.status === 'active');
+
+  document.getElementById('pending-list').innerHTML = pending.length === 0 ? '' : `
+    <div class="group-label">Aguardando liberação</div>
+    ${pending.map(s => `<div class="list-card">
+      <div class="ini">${initials(s.name)}</div>
+      <div class="info"><div class="nm">${escapeHtml(s.name)}</div><div class="em">${escapeHtml(s.email)} · ${timeAgo(s.createdAt)}</div></div>
+      <span class="pill pending">Pendente</span>
+      <button class="btn btn-outline btn-sm" onclick="approveStudent('${s.id}')">Liberar</button>
+      <button class="btn btn-ghost btn-sm" onclick="rejectStudent('${s.id}')">Recusar</button>
+    </div>`).join('')}
+  `;
+
+  document.getElementById('active-list').innerHTML = active.length === 0
+    ? `<div class="empty-state" style="padding:40px 0"><p>Nenhum aluno ativo.</p></div>`
+    : `<div class="group-label">Alunos ativos</div>
+       ${active.map(s => {
+         const count = (state.assignments[s.id] || []).length;
+         return `<div class="list-card">
+           <div class="ini">${initials(s.name)}</div>
+           <div class="info"><div class="nm">${escapeHtml(s.name)}</div><div class="em">${escapeHtml(s.email)} · ${count} exercício${count!==1?'s':''}</div></div>
+           <span class="pill active">Ativo</span>
+           <button class="btn btn-outline btn-sm" onclick="openAssignModalByStudent('${s.id}')">Gerenciar</button>
+         </div>`;
+       }).join('')}`;
+
+  document.getElementById('nav-pending-count').textContent = pending.length;
+}
+
+function approveStudent(id){
+  const s = state.students.find(x => x.id === id);
+  if(!s) return;
+  s.status = 'active';
+  saveState();
+  renderStudents();
+  toast(`${s.name} liberado(a).`);
+}
+
+function rejectStudent(id){
+  if(!confirm('Remover solicitação?')) return;
+  state.students = state.students.filter(x => x.id !== id);
+  delete state.assignments[id];
+  saveState();
+  renderStudents();
+}
+
+function addDemoStudent(){
+  const names = ['Lucas Mendes','Beatriz Lima','Rafael Souza','Camila Rocha','Tiago Alves'];
+  const n = names[Math.floor(Math.random()*names.length)];
+  state.students.push({ id:'s'+Date.now(), name:n, email:n.toLowerCase().replace(/ /g,'.')+'@email.com', status:'pending', createdAt:Date.now() });
+  saveState();
+  renderStudents();
+  toast('Aluno demo adicionado.');
+}
+
+/* ============================================================
+   ALUNO
+   ============================================================ */
+function renderStudentDash(){
+  const student = state.students.find(s => s.id === 's1');
+  if(!student) return;
+  document.getElementById('student-greeting').textContent = `Olá, ${student.name.split(' ')[0]}.`;
+  document.getElementById('student-avatar').textContent = initials(student.name);
+
+  const myEx = (state.assignments[student.id] || []).map(id => state.exercises.find(e => e.id === id)).filter(Boolean);
+  const totalMin = myEx.reduce((a, e) => a + e.duration, 0);
+
+  document.getElementById('student-sub').textContent = myEx.length === 0 ? 'Aguardando exercícios.' : `Você tem ${myEx.length} exercício${myEx.length!==1?'s':''} esperando.`;
+  document.getElementById('student-stats').innerHTML = `
+    <div class="stat"><div class="lbl">Exercícios ativos</div><div class="val">${String(myEx.length).padStart(2,'0')}</div></div>
+    <div class="stat"><div class="lbl">Tempo estimado total</div><div class="val">${totalMin}<small>min</small></div></div>
+    <div class="stat"><div class="lbl">Sequência de estudos</div><div class="val">05<small>dias</small></div></div>
+  `;
+
+  const list = document.getElementById('student-exercises');
+  if(myEx.length === 0){
+    list.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="icon-big"><svg class="icn"><use href="#i-target"/></svg></div><h3>Nenhum exercício</h3><p>Seu professor preparará em breve.</p></div>`;
+    return;
+  }
+  list.innerHTML = myEx.map((ex, i) => `
+    <div class="ex-card" onclick="openExerciseForStudent('${ex.id}')">
+      <div class="num">${String(i+1).padStart(2,'0')}</div>
+      <div class="icon-wrap"><svg class="icn"><use href="#i-${iconForCategory(ex.category)}"/></svg></div>
+      <h3>${escapeHtml(ex.title)}</h3>
+      <p>${escapeHtml(truncate(ex.description, 90))}</p>
+      <div class="meta">
+        <span><svg class="icn"><use href="#i-clock"/></svg>${ex.duration} min</span>
+        <span><svg class="icn"><use href="#i-repeat"/></svg>${ex.reps}x</span>
+        <span><svg class="icn"><use href="#i-file"/></svg>${ex.pdfs.length} PDF${ex.pdfs.length!==1?'s':''}</span>
+      </div>
+    </div>`).join('');
+}
+
+function openExerciseForStudent(id){
+  const ex = state.exercises.find(e => e.id === id);
+  if(!ex) return;
+
+  // Detecta tipo de vídeo
+  let videoHTML = '';
+  if(ex.video){
+    if(isYouTubeUrl(ex.video)){
+      const embed = toEmbedUrl(ex.video);
+      videoHTML = `
+        <iframe src="${embed}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <div class="video-protect-overlay" onclick="event.preventDefault();return false;" oncontextmenu="return false;"></div>
+      `;
+    } else {
+      // Vídeo direto (Supabase Storage) — controle total, sem links externos
+      videoHTML = `<video src="${escapeAttr(ex.video)}" controls controlsList="nodownload noremoteplayback" disablePictureInPicture oncontextmenu="return false"></video>`;
+    }
+  } else {
+    videoHTML = `<div class="video-empty">Nenhum vídeo adicionado</div>`;
+  }
+
+  // Áudio
+  let audioHTML = '';
+  if(ex.audio){
+    audioHTML = `
+      <div class="audio-head"><span class="eyebrow">Áudio de acompanhamento</span><span class="time" id="audio-time">00:00 / 00:00</span></div>
+      <div class="audio-controls">
+        <button class="a-play" id="audio-play-btn" onclick="toggleAudio()"><svg class="icn"><use href="#i-play"/></svg></button>
+        <div class="wave" id="wave"></div>
+      </div>
+      <div class="speed-row">
+        <label>Velocidade</label>
+        <div class="speed-btns">${[0.5,0.75,1,1.25,1.5,1.75,2].map(v=>`<button class="spd ${v===1?'active':''}" data-speed="${v}" onclick="setSpeed(${v})">${String(v).replace('.',',')}x</button>`).join('')}</div>
+      </div>
+      <audio id="audio-el" src="${escapeAttr(ex.audio)}" preload="metadata"></audio>
+    `;
+  } else {
+    audioHTML = `<div class="audio-empty">Nenhum áudio adicionado.</div>`;
+  }
+
+  const pdfsHTML = ex.pdfs.length === 0
+    ? `<p style="color:var(--text-dim);font-size:13px">Nenhum material anexado.</p>`
+    : ex.pdfs.map(p => `<div class="pdf-item">
+        <div class="pdf-icn"><svg class="icn"><use href="#i-file"/></svg></div>
+        <div class="pdf-name"><div class="n">${escapeHtml(p.name||'Material')}</div><div class="s">${escapeHtml(p.url||'Sem link')}</div></div>
+        <a class="dl" href="${escapeAttr(p.url)}" target="_blank" rel="noopener"><svg class="icn"><use href="#i-download"/></svg> Abrir</a>
+      </div>`).join('');
+
+  document.getElementById('exercise-page').innerHTML = `
+    <div class="back-link" onclick="go('screen-student-dash')"><svg class="icn"><use href="#i-arrow-left"/></svg> Voltar</div>
+    <div class="ex-header">
+      <div>
+        <span class="eyebrow" style="display:block;margin-bottom:12px">Exercício vocal · ${escapeHtml(ex.level)}</span>
+        <h1>${escapeHtml(ex.title)}</h1>
+        <div class="tags"><span class="tag gold">${escapeHtml(ex.category)}</span><span class="tag">${escapeHtml(ex.level)}</span></div>
+      </div>
+      <button class="btn btn-outline btn-sm"><svg class="icn" style="width:14px;height:14px"><use href="#i-check"/></svg> Concluir</button>
+    </div>
+    <div class="video-frame">
+      <div class="vbadge"><svg class="icn"><use href="#i-video"/></svg> Vídeo de execução</div>
+      ${videoHTML}
+    </div>
+    <div class="audio-panel">${audioHTML}</div>
+    <div class="info-card">
+      <h3><span class="h3-icon"><svg class="icn"><use href="#i-file"/></svg></span> Sobre este exercício</h3>
+      <p>${escapeHtml(ex.description)}</p>
+      <div class="reps-box"><div class="reps-icon"><svg class="icn"><use href="#i-repeat"/></svg></div><div><div class="lbl">Executar</div><div class="num">${ex.reps} vezes</div></div></div>
+    </div>
+    <div class="info-card">
+      <h3><span class="h3-icon"><svg class="icn"><use href="#i-download"/></svg></span> Materiais de apoio</h3>
+      ${pdfsHTML}
+    </div>
+  `;
+
+  go('screen-exercise');
+  if(ex.audio) initAudio();
+}
+
+/* ============================================================
+   ÁUDIO
+   ============================================================ */
+let audioEl = null, waveBars = [];
+
+function initAudio(){
+  audioEl = document.getElementById('audio-el');
+  const wave = document.getElementById('wave');
+  if(!audioEl || !wave) return;
+  wave.innerHTML = ''; waveBars = [];
+  for(let i=0;i<72;i++){
+    const b = document.createElement('span');
+    const c = Math.sin(i/72 * Math.PI);
+    b.style.height = (8 + c * (Math.random()*26 + 12)) + 'px';
+    wave.appendChild(b); waveBars.push(b);
+  }
+  audioEl.addEventListener('loadedmetadata', updateTime);
+  audioEl.addEventListener('timeupdate', () => { updateTime(); updateProgress(); });
+  audioEl.addEventListener('ended', () => {
+    const btn = document.getElementById('audio-play-btn');
+    if(btn) btn.innerHTML = '<svg class="icn"><use href="#i-play"/></svg>';
+  });
+}
+
+function updateTime(){
+  const t = document.getElementById('audio-time');
+  if(t && audioEl) t.textContent = `${formatTime(audioEl.currentTime)} / ${formatTime(audioEl.duration || 0)}`;
+}
+function updateProgress(){
+  if(!audioEl || !waveBars.length) return;
+  const pct = audioEl.currentTime / (audioEl.duration || 1);
+  const played = Math.floor(pct * waveBars.length);
+  waveBars.forEach((b, i) => b.classList.toggle('played', i < played));
+}
+function toggleAudio(){
+  if(!audioEl) return;
+  const btn = document.getElementById('audio-play-btn');
+  if(audioEl.paused){ audioEl.play(); btn.innerHTML = '<svg class="icn"><use href="#i-pause"/></svg>'; }
+  else { audioEl.pause(); btn.innerHTML = '<svg class="icn"><use href="#i-play"/></svg>'; }
+}
+function setSpeed(v){
+  if(audioEl) audioEl.playbackRate = v;
+  document.querySelectorAll('.spd').forEach(b => b.classList.toggle('active', parseFloat(b.dataset.speed) === v));
+}
+function formatTime(s){
+  if(!isFinite(s)) s = 0;
+  return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(Math.floor(s%60)).padStart(2,'0')}`;
+}
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+function isYouTubeUrl(url){
+  return /youtube\.com|youtu\.be/.test(url);
+}
+
+function toEmbedUrl(url){
+  try {
+    url = url.trim();
+    if(url.includes('youtube.com') || url.includes('youtu.be')){
+      let id = null;
+      if(url.includes('youtu.be/')) id = url.split('youtu.be/')[1]?.split(/[?&#]/)[0];
+      else if(url.includes('/watch')) id = url.match(/[?&]v=([^&#]+)/)?.[1];
+      else if(url.includes('/embed/')) id = url.split('/embed/')[1]?.split(/[?&#]/)[0];
+      else if(url.includes('/shorts/')) id = url.split('/shorts/')[1]?.split(/[?&#]/)[0];
+      if(id) return `https://www.youtube.com/embed/${id}?rel=0&modestbranding=1`;
+    }
+    if(url.includes('vimeo.com')){
+      const m = url.match(/vimeo\.com\/(\d+)/);
+      if(m) return `https://player.vimeo.com/video/${m[1]}`;
+    }
+    return url;
+  } catch { return null; }
+}
+
+function initials(n){ return n.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase(); }
+function timeAgo(ts){
+  const d = Math.floor((Date.now()-ts)/1000);
+  if(d<60) return 'agora';
+  if(d<3600) return `há ${Math.floor(d/60)} min`;
+  if(d<86400) return `há ${Math.floor(d/3600)}h`;
+  return `há ${Math.floor(d/86400)}d`;
+}
+function truncate(s,n){ return s && s.length>n ? s.slice(0,n-1)+'…' : s||''; }
+function escapeHtml(s){
+  if(!s) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function escapeAttr(s){ return escapeHtml(s); }
+
+/* ============================================================
+   INICIALIZAÇÃO
+   ============================================================ */
+initSupabase();
+loadState();
+renderAdminDash();
+renderRepo();
+renderStudents();
+renderStudentDash();
+</script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+---
+/* ============================================================
+   DASHBOARD LAYOUT
+   ============================================================ */
+
+import Layout from './Layout.astro';
+import '../../styles/global.css';
+
+interface Props {
+  user?: {
+    name: string;
+    email: string;
+    avatar?: string;
+    initials: string;
+  };
+  navigation?: Array<{ href: string; label: string; icon: string; badge?: number }>;
+  currentPath?: string;
+  sidebarTitle?: string;
+  sidebarSubtitle?: string;
+}
+
+const {
+  user,
+  navigation = [],
+  currentPath,
+  sidebarTitle = 'Meu Canto',
+  sidebarSubtitle = 'Área do aluno',
+} = Astro.props;
+---
+
+<Layout title={`${user?.name || 'Dashboard'} · Comunidade Meu Canto`}>
+
+  <div class="app-shell min-h-screen grid grid-cols-[240px_1fr] relative z-10" style="background:
+    radial-gradient(ellipse 60% 50% at 15% 10%, rgba(74,123,200,0.16), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 85% 90%, rgba(217,185,110,0.07), transparent 55%),
+    radial-gradient(ellipse 40% 35% at 90% 20%, rgba(122,168,232,0.08), transparent 60%);
+  ">
+    <!-- Sidebar -->
+    <aside class="sidebar p-5 md:p-8 flex flex-col sticky top-0 h-screen border-r border-[#7DA8E8]/06" aria-label="Navegação principal">
+      <div class="mb-11 md:mb-14 px-3">
+        <div class="inline-flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#4A7BC8] to-[#3D5A85] grid place-items-center text-white shadow-[0_4px_18px_-6px_rgba(74,123,200,0.6)] transition-transform duration-400 hover:rotate-[-5deg] hover:scale-105">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4Z"/>
+              <path d="M19 11a7 7 0 0 1-14 0"/>
+              <path d="M12 18v3"/>
+              <path d="M8 21h8"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-display font-bold text-white text-sm">{sidebarTitle}</span>
+            <div class="text-[11px] font-medium text-[#7B8CA8] tracking-wide mt-0.5">{sidebarSubtitle}</div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="flex-1" aria-label="Menu de navegação">
+        <ul class="flex flex-col gap-1" role="list">
+          {navigation.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class={`nav-item flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium rounded-lg transition-all duration-250 ${currentPath === item.href ? 'text-white bg-[#4A7BC8]/12' : 'text-[#7B8CA8] hover:text-white hover:bg-white/2'}`}
+                aria-current={currentPath === item.href ? 'page' : undefined}
+              >
+                <svg class="w-4.25 h-4.25 stroke-[1.6] flex-shrink-0 {currentPath === item.href ? 'text-[#7DA8E8]' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d={item.icon} />
+                </svg>
+                {item.label}
+                {item.badge && item.badge > 0 && (
+                  <span class="ml-auto text-[11px] font-semibold px-2 py-0.5 rounded-full bg-[#D9B96E]/15 text-[#D9B96E] border border-[#D9B96E]/22">
+                    {item.badge}
+                  </span>
+                )}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div class="sidebar-foot border-t border-[#7DA8E8]/06 pt-4 mt-4">
+        <a href="/auth/login" class="nav-item flex items-center gap-3 px-3.5 py-2.5 text-sm font-medium text-[#7B8CA8] rounded-lg hover:text-white hover:bg-white/2 transition-all duration-250">
+          <svg class="w-4.25 h-4.25 stroke-[1.6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <path d="M16 17l5-5-5-5"/>
+            <path d="M21 12H9"/>
+          </svg>
+          Sair
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content p-8 md:p-14 xl:p-16 overflow-y-auto max-w-[1360px] mx-auto w-full">
+      <slot />
+    </main>
+  </div>
+
+</Layout>
+
+<style is:global>
+  .app-shell {
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    height: 100vh;
+    position: sticky;
+    top: 0;
+  }
+
+  .nav-item {
+    border-radius: 10px;
+  }
+
+  .main-content {
+    padding: 32px 40px;
+  }
+
+  @media (max-width: 1000px) {
+    .app-shell {
+      grid-template-columns: 1fr;
+    }
+    .sidebar {
+      display: none;
+    }
+    .main-content {
+      padding: 20px 16px;
+    }
+  }
+</style>
