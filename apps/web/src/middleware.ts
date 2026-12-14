@@ -29,7 +29,7 @@ const STUDENT_ROUTES = [
   '/dashboard/profile',
 ];
 
-export const onRequest = defineMiddleware(async ({ url, request, locals, redirect }, next) => {
+export const onRequest = defineMiddleware(async ({ url, request, locals, redirect, cookies }, next) => {
   const pathname = url.pathname;
 
   // Skip middleware for public routes and static assets
@@ -47,7 +47,7 @@ export const onRequest = defineMiddleware(async ({ url, request, locals, redirec
   // Get session from Supabase Auth
   const authHeader = request.headers.get('Authorization');
   const sessionToken = request.headers.get('X-Session-Token') ||
-    request.cookies.get('sb-access-token')?.value ||
+    cookies.get('sb-access-token')?.value ||
     url.searchParams.get('token');
 
   let user = null;

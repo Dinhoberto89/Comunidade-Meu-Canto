@@ -159,8 +159,9 @@ import '../../styles/global.css';
   const eyeClosed = document.getElementById('password-eye-closed');
 
   toggleBtn?.addEventListener('click', () => {
-    const isPassword = passwordInput?.type === 'password';
-    passwordInput!.type = isPassword ? 'text' : 'password';
+    if (!passwordInput) return;
+    const isPassword = passwordInput.type === 'password';
+    passwordInput.type = isPassword ? 'text' : 'password';
     eyeOpen?.classList.toggle('hidden', isPassword);
     eyeClosed?.classList.toggle('hidden', !isPassword);
   });
@@ -172,10 +173,10 @@ import '../../styles/global.css';
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const name = (document.getElementById('name') as HTMLInputElement).value.trim();
-    const email = (document.getElementById('email') as HTMLInputElement).value.trim();
-    const password = (document.getElementById('password') as HTMLInputElement).value;
-    const confirmPassword = (document.getElementById('confirmPassword') as HTMLInputElement).value;
+    const name = (document.getElementById('name')?.value || '').trim();
+    const email = (document.getElementById('email')?.value || '').trim();
+    const password = document.getElementById('password')?.value || '';
+    const confirmPassword = document.getElementById('confirmPassword')?.value || '';
 
     if (!name || !email || !password || !confirmPassword) {
       alert('Preencha todos os campos.');
@@ -192,8 +193,10 @@ import '../../styles/global.css';
       return;
     }
 
-    submitBtn!.disabled = true;
-    submitBtn!.textContent = 'Enviando...';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Enviando...';
+    }
 
     try {
       // TODO: Integrate with Supabase Auth
@@ -207,8 +210,10 @@ import '../../styles/global.css';
       console.error('Register error:', error);
       alert('Erro ao cadastrar. Tente novamente.');
     } finally {
-      submitBtn!.disabled = false;
-      submitBtn!.textContent = 'Solicitar acesso';
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Solicitar acesso';
+      }
     }
   });
 </script>

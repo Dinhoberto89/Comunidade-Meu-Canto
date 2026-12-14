@@ -136,8 +136,9 @@ import '../../styles/global.css';
   const eyeClosed = document.getElementById('password-eye-closed');
 
   toggleBtn?.addEventListener('click', () => {
-    const isPassword = passwordInput?.type === 'password';
-    passwordInput!.type = isPassword ? 'text' : 'password';
+    if (!passwordInput) return;
+    const isPassword = passwordInput.type === 'password';
+    passwordInput.type = isPassword ? 'text' : 'password';
     eyeOpen?.classList.toggle('hidden', isPassword);
     eyeClosed?.classList.toggle('hidden', !isPassword);
   });
@@ -149,13 +150,17 @@ import '../../styles/global.css';
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const email = (document.getElementById('email') as HTMLInputElement).value.trim();
-    const password = (document.getElementById('password') as HTMLInputElement).value;
+    const emailEl = document.getElementById('email');
+    const passwordEl = document.getElementById('password');
+    const email = (emailEl?.value || '').trim();
+    const password = passwordEl?.value || '';
 
     if (!email || !password) return;
 
-    submitBtn!.disabled = true;
-    submitBtn!.textContent = 'Entrando...';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Entrando...';
+    }
 
     try {
       // TODO: Integrate with Supabase Auth
@@ -170,8 +175,10 @@ import '../../styles/global.css';
       console.error('Login error:', error);
       alert('Erro ao entrar. Verifique suas credenciais.');
     } finally {
-      submitBtn!.disabled = false;
-      submitBtn!.textContent = 'Entrar';
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Entrar';
+      }
     }
   });
 </script>

@@ -5,6 +5,11 @@
 
 @import '@meucanto/ui/global.css';
 
+/* ---------- TAILWIND ---------- */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 /* ---------- APP SPECIFIC BACKGROUND ---------- */
 body {
   background:
