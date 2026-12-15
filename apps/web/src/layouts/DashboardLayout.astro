@@ -4,6 +4,7 @@
    ============================================================ */
 
 import Layout from './Layout.astro';
+import '../styles/global.css';
 
 interface Props {
   user?: {
@@ -30,9 +31,9 @@ const {
 <Layout title={`${user?.name || 'Dashboard'} · Comunidade Meu Canto`}>
 
   <div class="app-shell min-h-screen grid grid-cols-[240px_1fr] relative z-10" style="background:
-    radial-gradient(ellipse 60% 50% at 15% 10%, oklch(74% 0.125 30 / 0.16), transparent 60%),
-    radial-gradient(ellipse 50% 45% at 85% 90%, oklch(86% 0.16 80 / 0.07), transparent 55%),
-    radial-gradient(ellipse 40% 35% at 90% 20%, oklch(54% 0.17 30 / 0.08), transparent 60%);
+    radial-gradient(ellipse 60% 50% at 15% 10%, rgba(74,123,200,0.16), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 85% 90%, rgba(217,185,110,0.07), transparent 55%),
+    radial-gradient(ellipse 40% 35% at 90% 20%, rgba(122,168,232,0.08), transparent 60%);
   ">
     <!-- Sidebar -->
     <aside class="sidebar p-5 md:p-8 flex flex-col sticky top-0 h-screen border-r border-[#7DA8E8]/06" aria-label="Navegação principal">
