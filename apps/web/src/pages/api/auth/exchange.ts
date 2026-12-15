@@ -3,9 +3,9 @@
    ============================================================ */
 
 import type { APIRoute } from 'astro';
-import { supabase } from '../../../lib/supabase/client';
+import { createAnonServerClient } from '../../../lib/supabase/client';
 
-export const POST: APIRoute = async ({ request, cookies }) => {
+export const POST: APIRoute = async ({ request, cookies, runtime }) => {
   try {
     const { code } = await request.json();
 
@@ -15,6 +15,9 @@ export const POST: APIRoute = async ({ request, cookies }) => {
         headers: { 'Content-Type': 'application/json' },
       });
     }
+
+    // Create client with runtime env
+    const supabase = createAnonServerClient(runtime?.env);
 
     // Exchange code for session
     const { data, error } = await supabase.auth.exchangeCodeForSession(code);
@@ -52,7 +55,8 @@ export const POST: APIRoute = async ({ request, cookies }) => {
     });
 
     // Get user profile to check role
-    const { data: profile } = await supabase
+    const supabaseAdmin = createAnonServerClient(runtime?.env);
+    const { data: profile } = await supabaseAdmin
       .from('profiles')
       .select('role')
       .eq('id', data.user.id)

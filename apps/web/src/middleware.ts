@@ -3,13 +3,14 @@
    ============================================================ */
 
 import { defineMiddleware } from 'astro:middleware';
-import { supabase } from './lib/supabase/client';
+import { createAnonServerClient, createServerClient } from './lib/supabase/client';
 
 const PUBLIC_ROUTES = [
   '/',
   '/auth/login',
   '/auth/register',
   '/auth/callback',
+  '/api/auth/login',
   '/api/stripe/webhook',
 ];
 
@@ -29,7 +30,7 @@ const STUDENT_ROUTES = [
   '/dashboard/profile',
 ];
 
-export const onRequest = defineMiddleware(async ({ url, request, locals, redirect, cookies }, next) => {
+export const onRequest = defineMiddleware(async ({ url, request, locals, redirect, cookies, runtime }, next) => {
   const pathname = url.pathname;
 
   // Skip middleware for public routes and static assets
@@ -44,21 +45,25 @@ export const onRequest = defineMiddleware(async ({ url, request, locals, redirec
     return next();
   }
 
+  // Create clients
+  const supabaseAnon = createAnonServerClient(runtime?.env);
+  const supabaseAdmin = createServerClient(runtime?.env);
+
   // Get session from Supabase Auth
   const authHeader = request.headers.get('Authorization');
-  const sessionToken = request.headers.get('X-Session-Token') ||
+  const accessToken = request.headers.get('X-Session-Token') ||
     cookies.get('sb-access-token')?.value ||
     url.searchParams.get('token');
+  const refreshToken = cookies.get('sb-refresh-token')?.value;
 
   let user = null;
   let session = null;
 
-  if (sessionToken) {
+  if (accessToken) {
     try {
-      const { data, error } = await supabase.auth.getUser(sessionToken);
+      const { data, error } = await supabaseAnon.auth.getUser(accessToken);
       if (!error && data.user) {
         user = data.user;
-        session = { access_token: sessionToken };
       }
     } catch (e) {
       console.error('Auth error:', e);
@@ -66,10 +71,9 @@ export const onRequest = defineMiddleware(async ({ url, request, locals, redirec
   } else if (authHeader?.startsWith('Bearer ')) {
     const token = authHeader.slice(7);
     try {
-      const { data, error } = await supabase.auth.getUser(token);
+      const { data, error } = await supabaseAnon.auth.getUser(token);
       if (!error && data.user) {
         user = data.user;
-        session = { access_token: token };
       }
     } catch (e) {
       console.error('Auth error:', e);
@@ -80,16 +84,22 @@ export const onRequest = defineMiddleware(async ({ url, request, locals, redirec
   locals.user = user;
   locals.session = session;
 
-  // Get user profile for role
+  // Get user profile for role (use service role client to bypass RLS)
   let profile = null;
   if (user) {
-    const { data } = await supabase
-      .from('profiles')
-      .select('role, full_name, avatar_url')
-      .eq('id', user.id)
-      .single();
-    profile = data;
-    locals.profile = profile;
+    try {
+      const { data, error } = await supabaseAdmin
+        .from('profiles')
+        .select('role, full_name, avatar_url')
+        .eq('id', user.id)
+        .single();
+      if (!error) {
+        profile = data;
+        locals.profile = profile;
+      }
+    } catch (e) {
+      console.error('Profile fetch error:', e);
+    }
   }
 
   // Check admin routes
@@ -109,9 +119,12 @@ export const onRequest = defineMiddleware(async ({ url, request, locals, redirec
     if (!user) {
       return redirect(`/auth/login?redirect=${encodeURIComponent(pathname)}`);
     }
+    // Admins are redirected to admin dashboard
+    if (profile?.role === 'admin') {
+      return redirect('/admin/dashboard');
+    }
     // Check if student has active subscription or is in trial
-    // For now, just check if student is active
-    const { data: student } = await supabase
+    const { data: student } = await supabaseAnon
       .from('students')
       .select('status')
       .eq('id', user.id)

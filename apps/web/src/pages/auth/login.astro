@@ -1,6 +1,6 @@
 ---
 /* ============================================================
-   LOGIN PAGE
+   LOGIN PAGE - Real Supabase Auth
    ============================================================ */
 
 import Layout from '../../layouts/Layout.astro';
@@ -105,6 +105,8 @@ import '../../styles/global.css';
             </div>
           </div>
 
+          <div id="error-message" class="hidden text-sm text-[#E57373] min-h-[20px]" aria-live="polite"></div>
+
           <button
             type="submit"
             class="w-full px-6 py-3.5 bg-[#D9B96E] text-[#061020] font-semibold rounded-full text-base transition-all duration-300 hover:bg-[#E8CD92] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(217,185,110,0.6)] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:transform-none disabled:hover:shadow-none"
@@ -143,9 +145,10 @@ import '../../styles/global.css';
     eyeClosed?.classList.toggle('hidden', !isPassword);
   });
 
-  // Form validation & submit
+  // Form validation & submit - REAL SUPABASE AUTH
   const form = document.getElementById('login-form');
   const submitBtn = document.getElementById('submit-btn');
+  const errorEl = document.getElementById('error-message');
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -161,19 +164,39 @@ import '../../styles/global.css';
       submitBtn.disabled = true;
       submitBtn.textContent = 'Entrando...';
     }
+    if (errorEl) {
+      errorEl.classList.add('hidden');
+      errorEl.textContent = '';
+    }
 
     try {
-      // TODO: Integrate with Supabase Auth
-      // const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-      // if (error) throw error;
-      // window.location.href = '/dashboard';
+      // Use FormData (Cloudflare doesn't corrupt FormData)
+      const formData = new FormData();
+      formData.append('email', email);
+      formData.append('password', password);
 
-      // Demo: redirect to student dashboard
-      console.log('Login attempt:', { email });
-      window.location.href = '/dashboard';
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        body: formData,
+        credentials: 'include'
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || data.error) {
+        throw new Error(data.error || 'Erro ao entrar');
+      }
+
+      // Success - redirect based on role
+      window.location.href = data.redirectUrl;
+      
     } catch (error) {
       console.error('Login error:', error);
-      alert('Erro ao entrar. Verifique suas credenciais.');
+      const msg = error.message || 'Erro ao entrar. Verifique suas credenciais.';
+      if (errorEl) {
+        errorEl.textContent = msg;
+        errorEl.classList.remove('hidden');
+      }
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;

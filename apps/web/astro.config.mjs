@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const uiSrc = fileURLToPath(new URL('../../packages/ui/src', import.meta.url));
 const sharedSrc = fileURLToPath(new URL('../../packages/shared/src', import.meta.url));
+const layoutsSrc = fileURLToPath(new URL('./src/layouts', import.meta.url));
 
 export default defineConfig({
   site: 'https://meucanto.com.br',
@@ -30,6 +31,8 @@ export default defineConfig({
         { find: '@meucanto/ui', replacement: `${uiSrc}/index.ts` },
         // Libs do app
         { find: '@meucanto/lib', replacement: `${fileURLToPath(new URL('./src/lib', import.meta.url))}` },
+        // Layouts
+        { find: '@meucanto/layouts', replacement: `${layoutsSrc}` },
         // Tipos e utilitários compartilhados
         { find: '@meucanto/shared', replacement: `${sharedSrc}/index.ts` },
       ],

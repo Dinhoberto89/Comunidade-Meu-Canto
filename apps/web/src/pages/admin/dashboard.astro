@@ -1,0 +1,312 @@
+---
+/* ============================================================
+   ADMIN DASHBOARD PAGE
+   ============================================================ */
+
+import Layout from '@meucanto/layouts/Layout.astro';
+import '@meucanto/ui/global.css';
+
+const stats = [
+  { label: 'Total de Alunos', value: '156', icon: 'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zM12 2a10 10 0 0 1 10 10c0 2.21-1.79 4-4 4S8 14.21 8 12 9.79 2 12 2z', color: 'blue' },
+  { label: 'Ativos', value: '142', icon: 'M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.331 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z', color: 'green' },
+  { label: 'Exercícios', value: '48', icon: 'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zM12 2a10 10 0 0 1 10 10c0 2.21-1.79 4-4 4S8 14.21 8 12 9.79 2 12 2z', color: 'gold' },
+  { label: 'Pendentes', value: '3', icon: 'M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z', color: 'orange' },
+];
+
+const recentStudents = [
+  { name: 'Maria Andrade', email: 'maria@email.com', status: 'pending', joined: '2026-12-10' },
+  { name: 'João Silva', email: 'joao@email.com', status: 'active', joined: '2026-12-08' },
+  { name: 'Ana Costa', email: 'ana@email.com', status: 'active', joined: '2026-11-25' },
+  { name: 'Pedro Santos', email: 'pedro@email.com', status: 'active', joined: '2026-11-20' },
+  { name: 'Lucas Oliveira', email: 'lucas@email.com', status: 'suspended', joined: '2026-10-15' },
+];
+
+const quickActions = [
+  { href: '/admin/students', label: 'Gerenciar Alunos', icon: 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z' },
+  { href: '/admin/exercises/new', label: 'Criar Exercício', icon: 'M12 4v16m8-8H4' },
+  { href: '/admin/exercises', label: 'Biblioteca de Exercícios', icon: 'M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10' },
+  { href: '/admin/reminders', label: 'Criar Lembrete', icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z' },
+];
+
+---
+
+<Layout title="Dashboard Admin · Comunidade Meu Canto" description="Painel administrativo da Comunidade Meu Canto">
+
+  <div class="min-h-screen" style="background:
+    radial-gradient(ellipse 60% 50% at 15% 10%, rgba(74,123,200,0.16), transparent 60%),
+    radial-gradient(ellipse 50% 45% at 85% 90%, rgba(217,185,110,0.07), transparent 55%),
+    radial-gradient(ellipse 40% 35% at 90% 20%, rgba(122,168,232,0.08), transparent 60%);
+  ">
+    <div class="container py-8">
+      <!-- Header -->
+      <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 animate-fade-in">
+        <div>
+          <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-white">Dashboard Admin</h1>
+          <p class="text-[#B8C4D8] mt-1">Visão geral da plataforma</p>
+        </div>
+        <a href="/admin/students" class="btn btn-gold whitespace-nowrap">
+          <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+          </svg>
+          Novo Aluno
+        </a>
+      </header>
+
+      <!-- Stats Grid -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8 animate-slide-up">
+        {stats.map((stat, i) => (
+          <div class="stat-card" style={{ animationDelay: `${i * 0.1}s` }}>
+            <div class="stat-icon" style={{ backgroundColor: `var(--color-${stat.color}-soft)`, color: `var(--color-${stat.color})` }}>
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                <path strokeLinecap="round" strokeLinejoin="round" d={stat.icon} />
+              </svg>
+            </div>
+            <div class="stat-value" style={{ color: `var(--color-${stat.color})` }}>{stat.value}</div>
+            <div class="stat-label">{stat.label}</div>
+          </div>
+        ))}
+      </div>
+
+      <!-- Quick Actions -->
+      <section class="mb-8 animate-slide-up" style={{ animationDelay: '0.3s' }}>
+        <h2 class="font-display font-bold text-xl text-white mb-4">Ações Rápidas</h2>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {quickActions.map((action, i) => (
+            <a href={action.href} class="action-card" style={{ animationDelay: `${i * 0.1}s` }}>
+              <div class="action-icon">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d={action.icon} />
+                </svg>
+              </div>
+              <span class="action-label">{action.label}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <!-- Recent Students -->
+      <section class="animate-slide-up" style={{ animationDelay: '0.4s' }}>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
+          <h2 class="font-display font-bold text-xl text-white">Alunos Recentes</h2>
+          <a href="/admin/students" class="text-sm text-[#7DA8E8] hover:opacity-75 transition-opacity">Ver todos</a>
+        </div>
+        <div class="table-container">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Aluno</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Inscrito em</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recentStudents.map((student) => (
+                <tr>
+                  <td>
+                    <div class="student-info">
+                      <div class="student-avatar">{student.name.split(' ').map(n => n[0]).join('')}</div>
+                      <span class="student-name">{student.name}</span>
+                    </div>
+                  </td>
+                  <td class="student-email">{student.email}</td>
+                  <td>
+                    <span class={`status-badge status-${student.status}`}>
+                      {student.status === 'active' ? 'Ativo' : student.status === 'pending' ? 'Pendente' : 'Suspenso'}
+                    </span>
+                  </td>
+                  <td class="student-date">{new Date(student.joined).toLocaleDateString('pt-BR')}</td>
+                  <td>
+                    <a href="#" class="action-btn" title="Ver detalhes">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                      </svg>
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</Layout>
+
+<style is:global>
+  .stat-card {
+    padding: var(--space-6);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(160deg, rgba(20, 42, 71, 0.5) 0%, rgba(15, 31, 56, 0.3) 100%);
+    border: 1px solid var(--color-line-soft);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .stat-card.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .stat-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-lg);
+    display: grid;
+    place-items: center;
+    margin: 0 auto var(--space-3);
+  }
+  .stat-value {
+    font-family: var(--font-display);
+    font-size: var(--text-3xl);
+    font-weight: var(--font-weight-extrabold);
+    line-height: 1;
+    margin-bottom: var(--space-1);
+  }
+  .stat-label {
+    font-size: var(--text-sm);
+    color: var(--color-text-dim);
+  }
+
+  .action-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-6) var(--space-4);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(160deg, rgba(20, 42, 71, 0.5) 0%, rgba(15, 31, 56, 0.3) 100%);
+    border: 1px solid var(--color-line-soft);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: var(--transition-transform), var(--transition-shadow), var(--transition-colors);
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  .action-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+  }
+  .action-card .action-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-lg);
+    background: var(--color-warning-soft);
+    color: var(--color-gold);
+    display: grid;
+    place-items: center;
+  }
+  .action-label {
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-medium);
+    text-align: center;
+  }
+
+  .table-container {
+    overflow-x: auto;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-line-soft);
+    background: linear-gradient(160deg, rgba(20, 42, 71, 0.5) 0%, rgba(15, 31, 56, 0.3) 100%);
+  }
+  .admin-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .admin-table th,
+  .admin-table td {
+    padding: var(--space-4) var(--space-6);
+    text-align: left;
+  }
+  .admin-table th {
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-dim);
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-wide);
+    border-bottom: 1px solid var(--color-line-soft);
+  }
+  .admin-table td {
+    font-size: var(--text-sm);
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-line-soft);
+  }
+  .admin-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .admin-table tbody tr:hover td {
+    background: rgba(125, 168, 232, 0.04);
+  }
+
+  .student-info {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .student-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, rgba(74, 123, 200, 0.3), rgba(74, 123, 200, 0.15));
+    color: var(--color-blue-bright);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-bold);
+    border: 1px solid rgba(125, 168, 232, 0.2);
+  }
+  .student-name {
+    font-weight: var(--font-weight-semibold);
+  }
+  .student-email {
+    color: var(--color-text-dim);
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .student-date {
+    color: var(--color-text-dim);
+    white-space: nowrap;
+  }
+
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-xs);
+    font-weight: var(--font-weight-medium);
+    border-radius: var(--radius-full);
+  }
+  .status-active {
+    background: var(--color-success-soft);
+    color: var(--color-success);
+  }
+  .status-pending {
+    background: var(--color-warning-soft);
+    color: var(--color-gold);
+  }
+  .status-suspended {
+    background: var(--color-error-soft);
+    color: var(--color-error);
+  }
+
+  .action-btn {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-lg);
+    background: var(--color-info-soft);
+    color: var(--color-blue-bright);
+    transition: var(--transition-colors);
+  }
+  .action-btn:hover {
+    background: var(--color-blue-glow);
+    color: var(--color-bg-deep);
+  }
+</style>
